@@ -6,7 +6,7 @@
 .fs{float:right;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px 12px;font-size:14px;margin-top:10px}</style>
 </head><body>
 <title>小三複習樂園</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;700&family=Noto+Sans+TC:wght@500;700;900&display=swap">
 <style>
 /* Layout: 作業簿風格，首頁兩科單元卡 → 單題作答卡 → 星星結算 */
 :root{
@@ -51,7 +51,17 @@ h1{font-size:28px;font-weight:900;margin:8px 0 2px;text-wrap:balance}
 .cnt{font-family:var(--f-num);font-weight:700;font-variant-numeric:tabular-nums;min-width:48px;text-align:right}
 .qcard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 16px;text-align:center}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;color:#fff;margin-bottom:6px}
-.tag.zh{background:var(--zh)} .tag.ma{background:var(--ma)}
+.tag.zh{background:var(--zh)} .tag.ma{background:var(--ma)} .tag.en{background:var(--ok)}
+.unit.en{border-bottom:6px solid var(--ok)}
+.ltr{font-family:'Andika','Fredoka',sans-serif;font-size:1.2em;font-weight:700}
+.choice .ltr{font-size:30px}.pic .ltr{font-size:80px}
+.bub{display:inline-block;background:var(--okbg);border:2px solid var(--ok);border-radius:18px;padding:8px 18px;font-size:22px;margin:4px 0 8px}
+.tiles{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.tslot{min-height:64px;border:3px dashed var(--accent);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.tslot.ok{border-color:var(--ok);border-style:solid;background:var(--okbg)}.tslot.bad{border-color:var(--bad);border-style:solid;background:var(--badbg)}
+.tpool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tile{font-family:'Andika','Fredoka',sans-serif;font-size:26px;font-weight:700;min-width:54px;padding:8px 14px;border-radius:14px;border:3px solid var(--line);background:var(--card);box-shadow:0 4px 0 var(--line);transition:transform .1s}
+.tile:active{transform:translateY(3px);box-shadow:none}.tile:disabled{opacity:.25}.tile.on{border-color:var(--zh);color:var(--zh)}
 .ask{font-size:20px;font-weight:700;margin:4px 0 10px;text-wrap:balance}
 .speak{border:2px solid var(--line);background:transparent;border-radius:99px;padding:2px 12px;font-size:14px;color:var(--muted);margin-bottom:6px}
 .vs{display:inline-flex;flex-flow:column wrap-reverse;align-items:center;align-content:center;gap:.35em .8em;vertical-align:middle;line-height:1;font-weight:700}
@@ -439,7 +449,77 @@ const ZUNITS=[0,1,2,3,4,5].map(L=>({id:'k'+(L+1),sec:'zh',sub:'zh',t:`第${'一�
  {id:'ez',sec:'ex',sub:'zh',t:'國語期中模擬考',d:'20 題・第 1–6 課＋學習地圖',make:()=>shuffle([...uniq([...allKC,k_ele,k_map],14),...uniq(allKW,6)])}
 ]);
 
+/* ---------- 英語（翰林 三上，依期中考卷題型） ---------- */
+const LT=s=>`<span class="ltr">${s}</span>`;
+const ENUM=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
+const ABC='abcdefghijklmnopqrstuvwxyz';
+const LN={a:'ay',b:'bee',c:'see',d:'dee',e:'ee',f:'eff',g:'gee',h:'aitch',i:'eye',j:'jay',k:'kay',l:'el',m:'em',n:'en',o:'oh',p:'pee',q:'cue',r:'ar',s:'ess',t:'tee',u:'you',v:'vee',w:'double you',x:'ex',y:'why',z:'zee'};
+const EQ=(p,say,a,w,ex,extra={})=>mk(p,say,a,w,Object.assign({sub:'en',lang:'en',dict:!!say,explain:ex},extra));
+const EW_=(p,say,ans,ex,extra={})=>Object.assign({type:'write',id:hid(p+ans+say),prompt:p,say,ans,mode:'en',answer:LT(ans),sub:'en',lang:'en',dict:!!say,explain:ex},extra);
+const TQ=(p,say,pool,ans,ex,extra={})=>Object.assign({type:'tiles',id:hid(p+ans.join('|')),prompt:p,say,pool,ans,choices:[],answer:'',sub:'en',lang:'en',dict:!!say,explain:ex},extra);
+const W3=[['apple','🍎'],['ant','🐜'],['bag','👜'],['bed','🛏️'],['cat','🐱'],['cup','☕'],['duck','🦆'],['dog','🐶'],['egg','🥚'],['fish','🐟'],['fox','🦊'],['goat','🐐'],['girl','👧'],['hand','✋'],['hat','🎩'],['insect','🐞'],['jet','✈️'],['key','🔑'],['kite','🪁'],['leg','🦵'],['lion','🦁'],['milk','🥛'],['monkey','🐵'],['neck','🦒'],['nose','👃'],['octopus','🐙'],['ox','🐂'],['pig','🐷'],['pen','🖊️'],['queen','👸'],['rabbit','🐰'],['red','🔴'],['sun','☀️'],['six','6️⃣'],['ten','🔟'],['umbrella','☂️'],['van','🚐'],['web','🕸️'],['box','📦'],['yo-yo','🪀'],['zebra','🦓']];
+const PAIRS3=['bd','pq','mn','gj','fh','hn','ae','ei','ou','yr','wm','lr','pb','dt','gq'];
+const near=c=>shuffle([...new Set([...PAIRS3.filter(p=>p.includes(c)).join('').replace(new RegExp(c,'g'),''),...shuffle([...ABC]).slice(0,6)])].filter(x=>x!==c));
+
+/* 1. 字母順序與大小寫 */
+const g3_seq=wr=>()=>{const up=Math.random()<.5,s=R(0,20),seq=[...ABC].slice(s,s+6).map(x=>up?x.toUpperCase():x),k=R(1,5),ans=seq[k];
+ const show=seq.map((x,i)=>i===k?'<span class="blank">？</span>':`<span>${LT(x)}</span>`).join('');
+ if(wr)return EW_(`<p class="ask">依照順序，寫出空格的<b>${up?'大寫':'小寫'}</b>字母</p><div class="row10">${show}</div>`,'',ans,`順序：${LT(seq.join(' '))}。題目要${up?'大寫':'小寫'}，不要寫錯大小寫喔！`);
+ return mk(`<p class="ask">依照順序，空格是哪一個？</p><div class="row10">${show}</div>`,'',LT(ans),near(ans.toLowerCase()).slice(0,3).map(x=>LT(up?x.toUpperCase():x)),{sub:'en',explain:`順序：${LT(seq.join(' '))}`})};
+const g3_case=()=>{const c=pick([...ABC]),up=Math.random()<.5,show=up?c.toUpperCase():c,ans=up?c:c.toUpperCase();
+ return mk(`<p class="ask">${LT(show)} 的${up?'小寫':'大寫'}是哪一個？</p><div class="pic">${LT(show)}</div>`,'',LT(ans),near(c).slice(0,3).map(x=>LT(up?x:x.toUpperCase())),{sub:'en',explain:`${LT(c.toUpperCase()+c)}`})};
+const g3_hear=()=>{const c=pick([...ABC]);return EQ(`<p class="ask">仔細聽，圈出聽到的字母</p>`,`${LN[c]}.`,LT(c),near(c).slice(0,2).map(LT),`聽到的是 ${LT(c.toUpperCase()+c)}。`)};
+
+/* 2. 開頭音 */
+const g3_first=wr=>()=>{const [w,e]=pick(W3),c=w[0],rest=w.slice(1);
+ if(wr)return EW_(`<p class="ask">聽一聽，寫出開頭的<b>小寫</b>字母</p><div class="pic">${e}</div><div class="wd">${LT('＿'+rest)}</div>`,`${w}.`,c,`${LT(w)}，開頭是 ${LT(c)}。`,{word:w});
+ return EQ(`<p class="ask">聽一聽，開頭的字母是哪一個？</p><div class="pic">${e}</div><div class="wd">${LT('＿'+rest)}</div>`,`${w}.`,LT(c),near(c).slice(0,3).map(LT),`${LT(w)}，開頭是 ${LT(c)}。`)};
+const g3_pic=()=>{const c=pick([...new Set(W3.map(x=>x[0][0]))]),good=pick(W3.filter(x=>x[0][0]===c)),bad=shuffle(W3.filter(x=>x[0][0]!==c)).slice(0,2);
+ return mk(`<p class="ask">哪一個圖的英文是 ${LT(c)} 開頭？</p><div class="pic">${LT(c)}</div>`,'',`<span style="font-size:44px">${good[1]}</span>`,bad.map(x=>`<span style="font-size:44px">${x[1]}</span>`),{sub:'en',explain:`${good[1]} ${LT(good[0])}，開頭是 ${LT(c)}。`})};
+
+/* 3. 數字 1–10 */
+const g3_num=()=>{const n=R(1,10),[w,e]=pick([['apples','🍎'],['lions','🦁'],['girls','👧'],['fish','🐟'],['cats','🐱'],['dogs','🐶'],['kites','🪁']]);const ws=shuffle([1,2,3,4,5,6,7,8,9,10].filter(x=>x!==n)).slice(0,3);
+ return EQ(`<p class="ask">仔細聽，有幾個？</p><div class="pic">${e}</div>`,`${ENUM[n]} ${n===1?w.replace(/s$/,''):w}.`,num(n),ws.map(num),`${LT(ENUM[n]+' '+w)}`)};
+const g3_spell=()=>{const n=R(1,10),w=ENUM[n],extra=shuffle([...ABC].filter(x=>!w.includes(x))).slice(0,2);
+ return TQ(`<p class="ask">看數字，點字母拼出英文單字</p><div class="pic"><span class="num big" style="font-size:72px">${n}</span></div>`,'',shuffle([...w,...extra]),[...w],`${n} 是 ${LT(w)}。`,{answer:LT(w)})};
+const g3_spellW=()=>{const n=R(1,10),w=ENUM[n];return EW_(`<p class="ask">看數字，用<b>小寫</b>字母寫出英文單字</p><div class="pic"><span class="num big" style="font-size:72px">${n}</span></div><div class="wd">${LT([...w].map((c,i)=>i===0?c:'＿').join(' '))}</div>`,'',w,`${n} 是 ${LT(w)}。`)};
+const g3_word=()=>{const n=R(1,10),ws=shuffle([1,2,3,4,5,6,7,8,9,10].filter(x=>x!==n)).slice(0,3);return mk(`<p class="ask">${LT(ENUM[n])} 是哪一個數字？</p>`,'',num(n),ws.map(num),{sub:'en',explain:`${LT(ENUM[n])} = ${n}`})};
+
+/* 4. 對話與句子 */
+const DLG3=[['How are you?',"I'm fine.",["I'm five.","I'm Abu."]],['How old are you?',"I'm eight.",["I'm fine.","I'm Edison."]],['How old are you?',"I'm three years old.",['My name is Amber.',"I'm fine."]],["What's your name?",'My name is Amber.',["I'm three years old.","I'm fine."]],["What's your name?","I'm Edison.","I'm eight. Thank you.".split('. ').map((x,i)=>i?x:x+'.')],['Thank you.',"You're welcome.",["I'm fine.",'How are you?']]];
+const g3_dlg=()=>{const [q,a,w]=pick(DLG3),o=shuffle([a,...w]);return EQ(`<p class="ask">聽一聽，選出最適當的回應</p><div class="bub">${LT(esc(q))}</div>`,`${q} ... Number 1. ${o[0]} ... Number 2. ${o[1]} ... Number 3. ${o[2]}`,`${'①②③'[o.indexOf(a)]} ${LT(esc(a))}`,w.map(x=>`${'①②③'[o.indexOf(x)]} ${LT(esc(x))}`),`問「${esc(q)}」，回答「${esc(a)}」。`)};
+const g3_age=()=>{const n=R(3,10),ws=shuffle([3,4,5,6,7,8,9,10].filter(x=>x!==n)).slice(0,3);return mk(`<p class="ask">蛋糕上有 ${n} 根蠟燭，他會說哪一句？</p><div class="pic">🎂</div><div class="grp sm">${Array(n).fill('<span>🕯️</span>').join('')}</div>`,'',LT(`I'm ${ENUM[n]}.`),ws.map(x=>LT(`I'm ${ENUM[x]}.`)),{sub:'en',explain:`${n} 歲：${LT(`I'm ${ENUM[n]}.`)}`})};
+const SEN=[[['how','are','you','?'],'How are you?'],[['how','old','are','you','?'],'How old are you?'],[["what's",'your','name','?'],"What's your name?"],[['are','you','OK','?'],'Are you OK?'],[['my','name','is','Amber','.'],'My name is Amber.'],[["I'm",'three','years','old','.'],"I'm three years old."],[["I'm",'fine','.'],"I'm fine."],[['thank','you','.'],'Thank you.']];
+const g3_order=()=>{const [ws,s]=pick(SEN);return TQ(`<p class="ask">點字卡，排出正確的句子</p><p class="sub">寫在紙上時，句子第一個字母要大寫喔</p>`,'',shuffle(ws),ws,`正確寫法：${LT(esc(s))}　句首「${s[0]}」要大寫，${s.endsWith('?')?'問句用「?」結尾':'句子用「.」結尾'}。`,{answer:LT(esc(s))})};
+const CAPS=[['My name is ___.','Teddy','teddy','人名第一個字母要大寫。'],['___ welcome.',"You're","you're",'句子第一個字母要大寫。'],['___ fine.',"I'm","Im",'I am 縮寫成 I\'m，要有「\'」。'],['Are you OK ___','?','.','問句要用問號。'],['___ are you?','How','how','句子第一個字母要大寫。'],["I'm ___.",'Mia','mia','人名第一個字母要大寫。'],['How old are you ___','?','.','問句要用問號。'],["___ name is Abu.",'My','my','句子第一個字母要大寫。']];
+const g3_caps=()=>{const [s,a,b,ex]=pick(CAPS);return mk(`<p class="ask">選出正確的寫法</p><div class="bub">${LT(esc(s))}</div>`,'',LT(esc(a)),[LT(esc(b))],{sub:'en',explain:`正確：${LT(esc(s.replace('___',a)))}。${esc(ex)}`})};
+
+const E3C=[g3_seq(0),g3_case,g3_hear,g3_first(0),g3_pic,g3_num,g3_word,g3_dlg,g3_age,g3_caps],E3W=[g3_seq(1),g3_first(1),g3_spellW,g3_spell,g3_order];
+const EN3UNITS=[
+ {id:'e31',sec:'en',sub:'en',t:'字母順序與大小寫',d:'Aa–Zz・聽字母・填空格（大小寫要分清楚）',make:()=>mixG([g3_seq(0),g3_case,g3_hear],6,[g3_seq(1)],4)},
+ {id:'e32',sec:'en',sub:'en',t:'開頭音',d:'聽單字，寫出開頭的小寫字母',make:()=>mixG([g3_first(0),g3_pic],5,[g3_first(1)],5)},
+ {id:'e33',sec:'en',sub:'en',t:'數字 1–10',d:'聽數量・拼字字卡・手寫單字',make:()=>mixG([g3_num,g3_word],4,[g3_spell,g3_spellW],6)},
+ {id:'e34',sec:'en',sub:'en',t:'對話與句子',d:'How are you?・How old are you?・句子重組',make:()=>mixG([g3_dlg,g3_age],5,[g3_order],5)},
+ {id:'e35',sec:'en',sub:'en',t:'寫法小偵探',d:'大寫、縮寫、問號',make:()=>uniq([g3_caps],8)},
+ {id:'ee3',sec:'ex',sub:'en',t:'英語期中模擬考',d:'20 題・依考卷題型',make:()=>shuffle([...uniq(E3C,12),...uniq(E3W,8)])}
+];
+
+/* 字卡題介面 */
+const _quizT=quiz;quiz=function(keep){_quizT(keep);const q=S.qs[S.i];if(q.type!=='tiles')return;
+ const box=app.querySelector('.choices');box.className='tiles';const seq=[];
+ box.innerHTML=`<div class="tslot" id="tslot"></div><div class="tpool" id="tpool">${q.pool.map((t,i)=>`<button class="tile" data-i="${i}">${esc(t)}</button>`).join('')}</div><div class="two"><button class="btn alt" id="treset">↺ 重來</button><button class="btn" id="tok">✓ 確定</button></div>`;
+ const slot=document.getElementById('tslot');
+ const draw=()=>{slot.innerHTML=seq.length?seq.map((i,k)=>`<button class="tile on" data-k="${k}">${esc(q.pool[i])}</button>`).join(''):'<span class="sub">點下面的卡片，依序放上來</span>';
+  box.querySelectorAll('#tpool .tile').forEach(b=>b.disabled=seq.includes(+b.dataset.i));
+  slot.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{if(S.done)return;seq.splice(+b.dataset.k,1);draw()})};
+ box.querySelectorAll('#tpool .tile').forEach(b=>b.onclick=()=>{if(S.done)return;seq.push(+b.dataset.i);draw()});
+ document.getElementById('treset').onclick=()=>{if(S.done)return;seq.length=0;draw()};
+ document.getElementById('tok').onclick=()=>{if(S.done)return;if(seq.length<q.ans.length){document.getElementById('fb').innerHTML='<div class="fb neu"><strong>還沒排完喔！</strong></div>';return}
+  const got=seq.map(i=>q.pool[i]),ok=got.join('|')===q.ans.join('|');box.querySelectorAll('button').forEach(b=>b.disabled=true);slot.classList.add(ok?'ok':'bad');finish(q,ok,{})};
+ draw()};
+
 const UNITS=[
+ ...EN3UNITS,
  {id:'u1',sec:'ma',sub:'ma',t:'一、10000 以內的數',d:'讀寫數・位值・錢幣・比大小・數線',make:()=>mixG(U1,7,WU1,3)},
  {id:'u2',sec:'ma',sub:'ma',t:'二、四位數的加減',d:'直式加減・應用題・估算',make:()=>mixG(U2,6,WU2,4)},
  {id:'u3',sec:'ma',sub:'ma',t:'三、毫米',d:'公分毫米換算・量長度・長度計算',make:()=>mixG(U3,7,WU3,3)},
@@ -463,6 +543,7 @@ function makePad(w,h,kind){
 }
 function guides(ctx,w,h,kind,col,lw){
  ctx.save();ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.setLineDash([]);ctx.strokeRect(lw/2,lw/2,w-lw,h-lw);ctx.setLineDash([6,6]);ctx.beginPath();
+ if(kind==='en'){ctx.stroke();ctx.restore();ctx.save();ctx.lineWidth=lw;[.18,.42,.66,.88].forEach((f,i)=>{ctx.strokeStyle=i===2?'#E06A5C':col;ctx.setLineDash(i===1?[6,6]:[]);ctx.beginPath();ctx.moveTo(0,h*f);ctx.lineTo(w,h*f);ctx.stroke()});ctx.restore();return}
  if(kind==='zh'){const tx=w*.74;ctx.moveTo(tx,0);ctx.lineTo(tx,h);for(const f of [1/3,2/3]){ctx.moveTo(0,h*f);ctx.lineTo(tx,h*f)}}
  else{ctx.moveTo(w/2,0);ctx.lineTo(w/2,h);ctx.moveTo(0,h/2);ctx.lineTo(w,h/2)}
  ctx.stroke();ctx.restore();
@@ -486,6 +567,9 @@ let SAMPLE=null,AI_OK=false;
 try{if(window.claude&&claude.use)claude.use('sample').then(s=>{if(!s)return;SAMPLE=s;s.limits().then(l=>{AI_OK=!!(l&&l.images);if(S&&!S.done&&S.qs[S.i].type==='write')quiz(true)}).catch(()=>{})}).catch(()=>{})}catch(e){}
 const DEAD=['not_granted','sampling_disabled','images_unavailable','not_declared','capability_disabled','capability_removed','session_expired'];
 function gradePrompt(q){
+ if(q.mode==='en')return `你是台灣國小三年級的英語老師，正在批改學生在四線格上手寫的英文。四條橫線由上到下是第1到第4線，第3線（紅色）是基線。正確答案：「${q.ans}」（大小寫要完全一致）。
+字醜不扣分；但拼錯、少字母、大小寫錯（例如該寫小寫卻寫大寫）、b/d 或 p/q 寫反、位置明顯錯誤都算錯。
+只回 JSON：{"correct":true或false,"read":"你看到的內容","tip":"給三年級孩子的一句話（30字內、繁體中文，錯的話具體指出）"}`;
  if(q.mode==='hz')return `你是台灣國小三年級的國語老師，正在批改學生手寫的國字。圖片中有 ${[...q.ans].length} 個田字格，由上到下各寫一個字。
 正確答案：${q.ans}。
 字寫得不漂亮不扣分；但寫成別的字、錯別字、明顯少一筆或多一筆、部件寫錯，都算錯。看不出來也算錯。
@@ -513,7 +597,7 @@ function home(){
  const card=u=>`<button class="unit ${u.sub}" data-u="${u.id}"><b>${u.t}</b><small>${u.d}</small><span class="stars">${starStr(best[u.id]||0)}</span></button>`;
  const sec=(k,name,col)=>`<div class="sec"><i style="background:${col}"></i>${name}</div><div class="units">${UNITS.filter(u=>u.sec===k).map(card).join('')}</div>`;
  app.innerHTML=`${document.fullscreenEnabled?'<button class="fs" id="fs">⛶ 全螢幕</button>':''}<h1>小三複習樂園</h1><p class="sub">三上期中考複習｜國語康軒第 1–6 課＋學習地圖・數學康軒第 1–4 單元・選擇＋手寫＋聽寫，題目每次都會換</p>
- ${sec('zh','國語（康軒 3上）','var(--zh)')}${sec('kd','國語手寫・聽寫','var(--ok)')}${sec('ma','數學（康軒 3上）','var(--ma)')}${sec('ex','期中模擬考','var(--bad)')}
+ ${sec('zh','國語（康軒 3上）','var(--zh)')}${sec('kd','國語手寫・聽寫','var(--ok)')}${sec('ma','數學（康軒 3上）','var(--ma)')}${sec('en','英語（翰林 3上）','var(--ok)')}${sec('ex','期中模擬考','var(--bad)')}
  <div class="sec"><i style="background:var(--bad)"></i>錯題本</div><div class="units"><button class="unit rv" data-u="rv" ${wb.length?'':'disabled'}><b>錯題再練習</b><small>${wb.length?`還有 ${wb.length} 題要練，答對就會移出錯題本`:'目前沒有錯題，太棒了'}</small></button></div>
  <p class="note">使用說明：<br>・手寫題直接用手指或觸控筆把答案寫在格子裡：國字一格一字，數字從左寫到右。<br>・聽寫題會自動唸出語詞；若裝置沒有中文語音，可展開「家長唸題用」。<br>・寫完按「請系統批改」會自動辨識字跡（需要網路）；系統不確定時會請家長確認，也可以按「自己對答案」。<br>・成績與錯題只存在這台裝置的瀏覽器。</p>`;
  app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>start(b.dataset.u));
@@ -530,27 +614,27 @@ function quiz(keep){
  const old=keep?S.pads:null;
  const isW=q.type==='write';
  app.innerHTML=`<div class="bar"><button class="x" id="back" aria-label="回首頁">✕</button><div class="prog"><span style="width:${S.i/n*100}%"></span></div><span class="cnt">${S.i+1}/${n}</span></div>
- <div class="qcard"><span class="tag ${q.sub}">${q.sub==='zh'?'國語':'數學'}${isW?'・手寫':''}・${esc(S.title)}</span><br>
+ <div class="qcard"><span class="tag ${q.sub}">${q.sub==='zh'?'國語':q.sub==='en'?'英語':'數學'}${isW?'・手寫':''}・${esc(S.title)}</span><br>
  ${q.dict||q.read||!q.say?'':('speechSynthesis' in window?'<button class="speak" id="spk">🔊 聽題目</button>':'')}
  <div id="qp">${q.prompt}</div>
- ${q.dict?`<button class="say" id="spk">🔊 再聽一次</button><details class="parent"><summary>家長唸題用</summary>請唸：「${esc(q.say)}」</details>`:''}
+ ${q.dict?`<button class="say" id="spk">🔊 再聽一次</button><details class="parent"><summary>家長唸題用</summary>請唸：「${esc(q.parentSay||q.say)}」</details>`:''}
  ${isW?`<div class="pads" id="pads"></div><div class="tools"><button class="tool" id="undo">↶ 擦掉上一筆</button><button class="tool" id="clr">🧽 全部擦掉</button></div>
   <div class="acts" id="acts">${AI_OK?'<button class="btn" id="ai">✍️ 寫好了，請系統批改</button><button class="btn alt" id="self">自己對答案</button>':'<button class="btn" id="self">✍️ 寫好了，對答案</button>'}</div>`
  :`<div class="choices">${q.choices.map((c,k)=>`<button class="choice" data-k="${k}">${c}</button>`).join('')}</div>`}
  <div id="fb"></div></div>`;
  document.getElementById('back').onclick=home;
- const sp=document.getElementById('spk');if(sp)sp.onclick=()=>speak(q.say);
+ const sp=document.getElementById('spk');if(sp)sp.onclick=()=>speak(q.say,q.lang);
  if(isW){
   const box=document.getElementById('pads');box.classList.toggle('zh',q.mode==='zh');
   if(old&&old.length){S.pads=old;old.forEach(p=>{box.appendChild(p.c);drawPad(p)})}
-  else{S.pads=q.mode==='hz'?[...q.ans].map(()=>makePad(280,280,'hz')):q.mode==='zh'?q.ans.split(' ').map(()=>makePad(200,320,'zh')):[makePad(Math.max(240,Math.min(560,80+q.ans.length*120)),240,'num')];S.pads.forEach(p=>box.appendChild(p.c))}
+  else{S.pads=q.mode==='en'?[makePad(Math.max(260,Math.min(620,q.ans.length*110)),240,'en')]:q.mode==='hz'?[...q.ans].map(()=>makePad(280,280,'hz')):q.mode==='zh'?q.ans.split(' ').map(()=>makePad(200,320,'zh')):[makePad(Math.max(240,Math.min(560,80+q.ans.length*120)),240,'num')];S.pads.forEach(p=>box.appendChild(p.c))}
   let last=null;S.pads.forEach(p=>p.c.addEventListener('pointerdown',()=>{last=p}));
   document.getElementById('undo').onclick=()=>{const p=(last&&last.strokes.length?last:[...S.pads].reverse().find(x=>x.strokes.length));if(p&&!p.lock){p.strokes.pop();drawPad(p)}};
   document.getElementById('clr').onclick=()=>S.pads.forEach(p=>{if(!p.lock){p.strokes=[];drawPad(p)}});
   const ai=document.getElementById('ai');if(ai)ai.onclick=()=>aiGrade(q);
   document.getElementById('self').onclick=()=>selfCheck(q);
  }else app.querySelectorAll('.choice').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
- if(!keep){window.scrollTo(0,0);if(q.dict)setTimeout(()=>speak(q.say),350)}
+ if(!keep){window.scrollTo(0,0);if(q.dict)setTimeout(()=>speak(q.say,q.lang),350)}
 }
 const inked=()=>S.pads.some(p=>p.strokes.length);
 function lockPads(v){S.pads.forEach(p=>p.lock=v);const b=document.getElementById('pads');if(b)b.classList.toggle('lock',v);document.querySelectorAll('.tool').forEach(t=>t.disabled=v)}
