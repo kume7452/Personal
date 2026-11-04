@@ -127,7 +127,6 @@ h1{font-size:28px;font-weight:900;margin:8px 0 2px;text-wrap:balance}
 .wi .a{color:var(--ok);font-weight:700;margin-top:4px}
 .note{color:var(--muted);font-size:13px;margin-top:24px;line-height:1.7}
 .pads{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:12px;margin:14px 0 8px}
-.pads.zh{flex-direction:row-reverse}
 .pad{display:block;max-width:100%;height:auto;touch-action:none;background:var(--card);border-radius:10px;cursor:crosshair}
 .pads.lock .pad{cursor:default}
 .tools{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
@@ -742,21 +741,32 @@ function toneOf(sts,P){
  if(sts.length>=2)return 'ˇ';
  return e[1]<s[1]?'ˊ':'ˋ';
 }
-async function readZhPad(P){
+const SIMB={'ㄅ':'ㄉ','ㄉ':'ㄅ','ㄆ':'ㄊ','ㄊ':'ㄆ','ㄋ':'ㄌ','ㄌ':'ㄋ','ㄓ':'ㄗ','ㄗ':'ㄓ','ㄕ':'ㄙ','ㄙ':'ㄕ','ㄢ':'ㄤ','ㄤ':'ㄢ','ㄣ':'ㄥ','ㄥ':'ㄣ'};
+function splitK(sts,k){
+ const it=sts.map(st=>({st,b:bbox([st])})).sort((a,b)=>(a.b.y0+a.b.y1)-(b.b.y0+b.b.y1));
+ let gs=[];for(const x of it){const g=gs[gs.length-1];if(g&&x.b.y0<=g.y1+2){g.st.push(x.st);g.y1=Math.max(g.y1,x.b.y1);g.y0=Math.min(g.y0,x.b.y0)}else gs.push({st:[x.st],y0:x.b.y0,y1:x.b.y1})}
+ while(k&&gs.length>k){let mi=0,md=1e9;for(let i=0;i<gs.length-1;i++){const d=gs[i+1].y0-gs[i].y1;if(d<md){md=d;mi=i}}const a=gs[mi],b=gs[mi+1];gs.splice(mi,2,{st:[...a.st,...b.st],y0:Math.min(a.y0,b.y0),y1:Math.max(a.y1,b.y1)})}
+ return gs;
+}
+async function readZhPad(P,expSyl){
  const tx=P.w*.74,main=[],tone=[];
  P.strokes.forEach(st=>{const b=bbox([st]);(b.x0+b.x1)/2>tx?tone.push(st):main.push(st)});
- let gs=groupRows(main),neutral=false;
- if(gs.length>1){const g=gs[0],b=bbox(g.st);if(b.w<P.w*.12&&b.h<P.h*.06){neutral=true;gs=gs.slice(1)}}
+ const ex=expSyl?parseSyl(expSyl):null,expCh=ex?[...ex.body]:[];
+ let neutral=false;
+ const cand=main.filter(st=>{const b=bbox([st]);return b.w<P.w*.14&&b.h<P.h*.07});
+ if(cand.length){const top=Math.min(...main.map(st=>bbox([st]).y0));const dot=cand.find(st=>bbox([st]).y0<=top+2);if(dot&&main.length>1){neutral=true;main.splice(main.indexOf(dot),1)}}
+ const gs=splitK(main,expCh.length||0);
  if(!gs.length)return {body:'',tone:'',neutral};
- const res=await hwRec(gs.map(g=>{const b=bbox(g.st),pad=8;return {writing_guide:{writing_area_width:Math.max(40,b.w+pad*2),writing_area_height:Math.max(40,b.h+pad*2)},ink:toInk(g.st.map(st=>st.map(([x,y])=>[x-b.x0+pad,y-b.y0+pad]))),language:'zh_TW'}}));
- const body=res.map(c=>c.map(s=>s.trim()).find(s=>BPMF.test(s))||'？').join('');
+ const res=await hwRec(gs.map(g=>{const b=bbox(g.st),pad=12,sz=Math.max(b.w,b.h)+pad*2;return {writing_guide:{writing_area_width:sz,writing_area_height:sz},ink:toInk(g.st.map(st=>st.map(([x,y])=>[x-b.x0+pad+(sz-pad*2-b.w)/2,y-b.y0+pad+(sz-pad*2-b.h)/2]))),language:'zh_TW'}}));
+ const body=res.map((c,i)=>{const L=c.map(s=>s.trim()[0]).filter(s=>s&&BPMF.test(s));const e=expCh[i];
+  if(e&&L.slice(0,8).includes(e)&&!(L[0]===SIMB[e]&&L.indexOf(e)>2))return e;return L[0]||'？'}).join('');
  let t=toneOf(tone,P);if(t==='˙'){neutral=true;t=''}
  return {body,tone:t,neutral,alts:res};
 }
 const sylStr=r=>(r.neutral?'˙':'')+r.body+r.tone;
 async function hwGradeZh(q){
  const exp=q.ans.split(' '),got=[];let tip='';
- for(let i=0;i<S.pads.length;i++){const r=await readZhPad(S.pads[i]);got.push(r);
+ for(let i=0;i<S.pads.length;i++){const r=await readZhPad(S.pads[i],exp[i]);got.push(r);
   if(!tip&&sylStr(r)!==exp[i]){const p=parseSyl(exp[i]);
    if(r.body!==p.body){const k=[...p.body].findIndex((c,j)=>[...r.body][j]!==c);tip=`第 ${i+1} 個字的第 ${k+1} 個符號應該是「${[...p.body][k]}」，再看一次。`}
    else tip=p.nt?`第 ${i+1} 個字是輕聲，「˙」要寫在最上面。`:`第 ${i+1} 個字的聲調要${p.t?`寫「${p.t}」`:'是一聲，不用標調'}。`}}
