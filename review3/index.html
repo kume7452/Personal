@@ -51,7 +51,8 @@ h1{font-size:28px;font-weight:900;margin:8px 0 2px;text-wrap:balance}
 .cnt{font-family:var(--f-num);font-weight:700;font-variant-numeric:tabular-nums;min-width:48px;text-align:right}
 .qcard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 16px;text-align:center}
 .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;color:#fff;margin-bottom:6px}
-.tag.zh{background:var(--zh)} .tag.ma{background:var(--ma)} .tag.en{background:var(--ok)}
+.tag.zh{background:var(--zh)} .tag.ma{background:var(--ma)} .tag.en{background:var(--ok)} .tag.sc{background:#7A5BC2}
+.unit.sc{border-bottom:6px solid #7A5BC2}
 .unit.en{border-bottom:6px solid var(--ok)}
 .ltr{font-family:'Andika','Fredoka',sans-serif;font-size:1.2em;font-weight:700}
 .choice .ltr{font-size:30px}.pic .ltr{font-size:80px}
@@ -518,8 +519,69 @@ const _quizT=quiz;quiz=function(keep){_quizT(keep);const q=S.qs[S.i];if(q.type!=
   const got=seq.map(i=>q.pool[i]),ok=got.join('|')===q.ans.join('|');box.querySelectorAll('button').forEach(b=>b.disabled=true);slot.classList.add(ok?'ok':'bad');finish(q,ok,{})};
  draw()};
 
+/* ---------- 自然（3上 第1–2單元） ---------- */
+const SQ=(p,a,w,ex,pic)=>mk(`${pic?`<div class="pic">${pic}</div>`:''}<p class="ask">${p}</p>`,'',a,w,{sub:'sc',explain:ex});
+const S1=[
+ ['植物的哪個部位通常長在土裡，可以吸收水分？','根',['莖','葉','花'],'根長在土裡，吸收水分和養分，也能抓住土壤讓植物站穩。','🌱'],
+ ['植物的哪個部位可以把水分運送到葉子？','莖',['根','花','果實'],'莖可以支撐植物，也能運送水分和養分。',''],
+ ['植物的葉子主要可以做什麼？','製造養分',['吸收土裡的水','長出種子','抓住土壤'],'葉子照到陽光可以製造養分。','🍃'],
+ ['植物開花以後，常常會長出什麼？','果實和種子',['更多的根','新的莖','葉脈'],'花謝了以後會結果實，果實裡面有種子。','🌸'],
+ ['種子種到土裡，可能會長成什麼？','新的植物',['石頭','花瓶','果汁'],'種子在適合的環境（水、空氣、溫度）會發芽，長成新的植物。','🌰'],
+ ['觀察葉子上細小的紋路，用哪一個工具最適合？','放大鏡',['尺','溫度計','磁鐵'],'放大鏡可以把細小的地方看清楚。','🔍'],
+ ['葉片上像線條一樣的紋路叫做什麼？','葉脈',['葉柄','葉緣','根毛'],'葉脈是葉子上的紋路，負責運送水分和養分。',''],
+ ['葉脈像網子一樣交錯，叫做什麼葉脈？','網狀脈',['平行脈','直線脈','圓形脈'],'網狀脈像網子交錯，例如榕樹、朱槿的葉子。',''],
+ ['稻子、玉米的葉脈大多是一條一條排列，叫做什麼？','平行脈',['網狀脈','放射脈','彎曲脈'],'平行脈的葉脈一條條平行排列，常見於稻子、玉米、竹子。','🌾'],
+ ['葉片邊緣叫做什麼？','葉緣',['葉柄','葉脈','葉尖'],'葉緣有的平滑、有的像鋸齒。',''],
+ ['連接葉片和莖的部分叫做什麼？','葉柄',['葉緣','葉脈','根'],'葉柄把葉片連到莖上。',''],
+ ['地瓜（番薯）的莖貼著地面生長，是哪一種莖？','匍匐莖',['直立莖','攀爬莖','木質莖'],'莖貼著地面爬著長叫匍匐莖，例如地瓜、草莓。','🍠'],
+ ['牽牛花、絲瓜的莖會纏繞或攀著東西往上長，是哪一種莖？','攀爬莖（纏繞莖）',['直立莖','匍匐莖','地下莖'],'莖軟，需要靠纏繞或卷鬚攀附往上長。','🌺'],
+ ['大樹的莖又粗又硬、直直往上長，是哪一種莖？','直立莖',['匍匐莖','攀爬莖','地下莖'],'直立莖可以自己挺直往上長。','🌳'],
+ ['有一條粗粗的主根，旁邊長出細細的側根，這種根叫什麼？','軸根',['鬚根','氣根','地下莖'],'軸根有明顯的主根，例如大部分的樹。',''],
+ ['根是一束細細的、長得差不多粗，像鬍鬚一樣，這種根叫什麼？','鬚根',['軸根','主根','莖'],'鬚根像鬍鬚，例如稻子、蔥、玉米。','🧅'],
+ ['植物生長需要什麼？','水、陽光、空氣',['只要水','只要肥料','只要黑暗'],'植物需要水、陽光、空氣，還有適當的養分和溫度。','☀️'],
+ ['用手摸葉子做觀察，下面哪一個做法比較安全？','不認識的植物先不要摸、不要吃',['每種葉子都放進嘴巴嚐','用力拔下來','把汁液塗在眼睛'],'有些植物有毒或有刺，觀察時要注意安全。',''],
+ ['下面哪一種是我們吃植物的「根」？','紅蘿蔔',['高麗菜','香蕉','花椰菜'],'紅蘿蔔是根；高麗菜是葉；香蕉是果實；花椰菜是花。','🥕'],
+ ['下面哪一種是我們吃植物的「葉」？','高麗菜',['紅蘿蔔','玉米粒','蘋果'],'高麗菜吃的是葉子。','🥬'],
+ ['我們吃的花椰菜，是植物的哪個部位？','花',['根','莖','種子'],'花椰菜吃的是還沒開的花。','🥦'],
+ ['把葉子描下來做成「葉拓」，可以清楚看到什麼？','葉脈和葉形',['根的長短','花的香味','種子的數量'],'葉拓可以把葉子的形狀和葉脈印出來。','']
+];
+const S2=[
+ ['磁鐵可以吸住下面哪一個東西？','鐵釘',['木筷子','塑膠尺','橡皮擦'],'磁鐵會吸含有鐵的物品。','🧲'],
+ ['磁鐵不能吸住下面哪一個東西？','鋁罐',['迴紋針','鐵釘','鐵湯匙'],'鋁、銅、塑膠、木頭、紙都不會被磁鐵吸住。','🥫'],
+ ['磁鐵哪個地方的吸力最強？','兩端（磁極）',['正中間','每個地方都一樣','磁鐵的顏色部分'],'磁鐵兩端叫磁極，吸力最強；中間最弱。',''],
+ ['磁鐵的兩個磁極分別叫做什麼？','N 極和 S 極',['上極和下極','A 極和 B 極','大極和小極'],'磁鐵都有 N 極和 S 極。',''],
+ ['兩個磁鐵的 N 極和 N 極靠近，會怎樣？','互相排斥（推開）',['互相吸引','沒有反應','變成鐵'],'同極相斥：N 和 N、S 和 S 會互相推開。',''],
+ ['兩個磁鐵的 N 極和 S 極靠近，會怎樣？','互相吸引',['互相排斥','沒有反應','磁力消失'],'異極相吸：N 和 S 會吸在一起。',''],
+ ['S 極和 S 極靠近，會怎樣？','互相排斥',['互相吸引','黏在一起','發出聲音'],'同極相斥。',''],
+ ['隔著一張紙，磁鐵還能吸住迴紋針嗎？','可以，磁力可以穿過紙',['不行，紙會擋住','只有濕的紙可以','要把紙撕掉'],'磁力可以隔著紙、薄塑膠、水、玻璃發生作用。','📄'],
+ ['把迴紋針放在水杯底，用磁鐵在杯外移動，迴紋針會怎樣？','跟著磁鐵移動',['完全不動','浮起來飛走','溶化'],'磁力可以穿過玻璃和水。','🥛'],
+ ['磁鐵離鐵製品越近，吸力會怎樣？','越強',['越弱','一樣','消失'],'距離越近吸力越強，越遠越弱。',''],
+ ['指北針裡面的指針其實是什麼？','一根小磁針',['一根鐵釘','一根塑膠棒','一根木棒'],'指北針的磁針會指向南北方向。','🧭'],
+ ['把長條形磁鐵用線吊起來，靜止時會指向哪個方向？','南北方向',['東西方向','一直轉不停','朝向地面'],'磁鐵自由轉動時，N 極會指北、S 極指南。',''],
+ ['指北針塗紅色（或標 N）的那一端，會指向哪裡？','北方',['南方','東方','西方'],'N 極指北。',''],
+ ['用磁鐵的同一個磁極，朝同一個方向摩擦鐵釘很多次，鐵釘會怎樣？','暫時有磁性，可以吸迴紋針',['變成塑膠','變得很燙','完全沒有改變'],'這叫「磁化」，鐵釘會暫時變成磁鐵。','📌'],
+ ['下面哪一個生活用品有用到磁鐵？','冰箱門的密封條',['木頭椅子','玻璃杯','紙袋'],'冰箱門、磁性白板、鉛筆盒的扣子、冰箱貼都用到磁鐵。',''],
+ ['把沙子裡混進的鐵粉分出來，可以用什麼方法？','用磁鐵吸出來',['用水沖','用放大鏡看','用手搓'],'鐵粉會被磁鐵吸住，沙子不會。',''],
+ ['磁鐵應該怎麼保存比較好？','不要摔、不要靠近電子產品',['用力敲打','放在火上烤','放進水裡煮'],'摔打或加熱會讓磁力變弱，也可能影響手機、卡片等。',''],
+ ['下面哪一個是 U 形磁鐵？','形狀像英文字母 U 的磁鐵',['長長一條的磁鐵','圓圓扁扁的磁鐵','球形的磁鐵'],'磁鐵有長條形、U 形、圓形、環形等。',''],
+ ['一個長條形磁鐵斷成兩半，每一半會怎樣？','各自又有 N 極和 S 極',['只剩 N 極','只剩 S 極','完全沒有磁性'],'磁鐵切開後，每一段都還會有 N 極和 S 極。',''],
+ ['硬幣中，哪一種比較可能被磁鐵吸住？','要實際試試看，含鐵或鎳才會被吸',['所有硬幣都會被吸','所有硬幣都不會被吸','金色的一定會被吸'],'做實驗才能知道答案，判斷要靠實驗結果。','🪙']
+];
+function magPic(a,b){const c={N:'#D9483B',S:'#4A6FD1'};const bar=(x,L,R)=>`<rect x="${x}" y="30" width="60" height="40" fill="${c[L]}" stroke="#1E3A4C" stroke-width="2"/><rect x="${x+60}" y="30" width="60" height="40" fill="${c[R]}" stroke="#1E3A4C" stroke-width="2"/><text x="${x+30}" y="58" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">${L}</text><text x="${x+90}" y="58" text-anchor="middle" fill="#fff" font-weight="900" font-size="22">${R}</text>`;
+ return `<svg class="fig" viewBox="0 0 330 100" style="max-width:380px">${bar(10,a==='N'?'S':'N',a)}${bar(200,b,b==='N'?'S':'N')}<text x="165" y="58" text-anchor="middle" font-size="22" fill="var(--muted)">↔</text></svg>`}
+const sc_pole=()=>{const a=pick(['N','S']),b=pick(['N','S']),same=a===b;return mk(`<p class="ask">兩個磁鐵中間相對的兩端靠近，會怎樣？</p>${magPic(a,b)}`,'',same?'互相排斥（推開）':'互相吸引',[same?'互相吸引':'互相排斥（推開）','沒有反應'],{sub:'sc',explain:`中間相對的是 ${a} 極和 ${b} 極，${same?'同極相斥':'異極相吸'}。`})};
+const SORT=[['迴紋針',1,'📎'],['鐵釘',1,'📌'],['鐵湯匙',1,'🥄'],['剪刀的刀片',1,'✂️'],['鐵罐',1,'🥫'],['橡皮擦',0,'🧽'],['木筷子',0,'🥢'],['塑膠尺',0,'📏'],['紙張',0,'📄'],['鋁箔紙',0,'🧻'],['玻璃彈珠',0,'🔮'],['銅線',0,'🟠']];
+const sc_sort=()=>{const [n,y,e]=pick(SORT);return mk(`<div class="pic">${e}</div><p class="ask">「${n}」會被磁鐵吸住嗎？</p>`,'',y?'⭕ 會被吸住':'❌ 不會被吸住',[y?'❌ 不會被吸住':'⭕ 會被吸住'],{sub:'sc',explain:y?`${n}含有鐵，會被磁鐵吸住。`:`${n}不是鐵做的，不會被磁鐵吸住。`})};
+const SCU1=S1.map(x=>()=>SQ(x[0],x[1],x[2],x[3],x[4])),SCU2=[...S2.map(x=>()=>SQ(x[0],x[1],x[2],x[3],x[4])),sc_pole,sc_pole,sc_sort,sc_sort,sc_sort];
+const SCUNITS=[
+ {id:'s1',sec:'sc',sub:'sc',t:'一、植物大發現',d:'根莖葉花果實種子・葉脈・莖和根的種類',make:()=>uniq(SCU1,10)},
+ {id:'s2',sec:'sc',sub:'sc',t:'二、磁鐵好好玩',d:'吸鐵・N 極 S 極・同極相斥異極相吸・指北針',make:()=>uniq(SCU2,10)},
+ {id:'es',sec:'ex',sub:'sc',t:'自然期中模擬考',d:'20 題・第 1–2 單元',make:()=>shuffle([...uniq(SCU1,10),...uniq(SCU2,10)])}
+];
+
 const UNITS=[
  ...EN3UNITS,
+ ...SCUNITS,
  {id:'u1',sec:'ma',sub:'ma',t:'一、10000 以內的數',d:'讀寫數・位值・錢幣・比大小・數線',make:()=>mixG(U1,7,WU1,3)},
  {id:'u2',sec:'ma',sub:'ma',t:'二、四位數的加減',d:'直式加減・應用題・估算',make:()=>mixG(U2,6,WU2,4)},
  {id:'u3',sec:'ma',sub:'ma',t:'三、毫米',d:'公分毫米換算・量長度・長度計算',make:()=>mixG(U3,7,WU3,3)},
@@ -597,7 +659,7 @@ function home(){
  const card=u=>`<button class="unit ${u.sub}" data-u="${u.id}"><b>${u.t}</b><small>${u.d}</small><span class="stars">${starStr(best[u.id]||0)}</span></button>`;
  const sec=(k,name,col)=>`<div class="sec"><i style="background:${col}"></i>${name}</div><div class="units">${UNITS.filter(u=>u.sec===k).map(card).join('')}</div>`;
  app.innerHTML=`${document.fullscreenEnabled?'<button class="fs" id="fs">⛶ 全螢幕</button>':''}<h1>小三複習樂園</h1><p class="sub">三上期中考複習｜國語康軒第 1–6 課＋學習地圖・數學康軒第 1–4 單元・選擇＋手寫＋聽寫，題目每次都會換</p>
- ${sec('zh','國語（康軒 3上）','var(--zh)')}${sec('kd','國語手寫・聽寫','var(--ok)')}${sec('ma','數學（康軒 3上）','var(--ma)')}${sec('en','英語（翰林 3上）','var(--ok)')}${sec('ex','期中模擬考','var(--bad)')}
+ ${sec('zh','國語（康軒 3上）','var(--zh)')}${sec('kd','國語手寫・聽寫','var(--ok)')}${sec('ma','數學（康軒 3上）','var(--ma)')}${sec('en','英語（翰林 3上）','var(--ok)')}${sec('sc','自然（3上）','#7A5BC2')}${sec('ex','期中模擬考','var(--bad)')}
  <div class="sec"><i style="background:var(--bad)"></i>錯題本</div><div class="units"><button class="unit rv" data-u="rv" ${wb.length?'':'disabled'}><b>錯題再練習</b><small>${wb.length?`還有 ${wb.length} 題要練，答對就會移出錯題本`:'目前沒有錯題，太棒了'}</small></button></div>
  <p class="note">使用說明：<br>・手寫題直接用手指或觸控筆把答案寫在格子裡：國字一格一字，數字從左寫到右。<br>・聽寫題會自動唸出語詞；若裝置沒有中文語音，可展開「家長唸題用」。<br>・寫完按「請系統批改」會自動辨識字跡（需要網路）；系統不確定時會請家長確認，也可以按「自己對答案」。<br>・成績與錯題只存在這台裝置的瀏覽器。</p>`;
  app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>start(b.dataset.u));
@@ -614,7 +676,7 @@ function quiz(keep){
  const old=keep?S.pads:null;
  const isW=q.type==='write';
  app.innerHTML=`<div class="bar"><button class="x" id="back" aria-label="回首頁">✕</button><div class="prog"><span style="width:${S.i/n*100}%"></span></div><span class="cnt">${S.i+1}/${n}</span></div>
- <div class="qcard"><span class="tag ${q.sub}">${q.sub==='zh'?'國語':q.sub==='en'?'英語':'數學'}${isW?'・手寫':''}・${esc(S.title)}</span><br>
+ <div class="qcard"><span class="tag ${q.sub}">${q.sub==='zh'?'國語':q.sub==='en'?'英語':q.sub==='sc'?'自然':'數學'}${isW?'・手寫':''}・${esc(S.title)}</span><br>
  ${q.dict||q.read||!q.say?'':('speechSynthesis' in window?'<button class="speak" id="spk">🔊 聽題目</button>':'')}
  <div id="qp">${q.prompt}</div>
  ${q.dict?`<button class="say" id="spk">🔊 再聽一次</button><details class="parent"><summary>家長唸題用</summary>請唸：「${esc(q.parentSay||q.say)}」</details>`:''}
