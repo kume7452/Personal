@@ -630,6 +630,39 @@ function result(){
 home();
 </script>
 <style>
+.scr{margin:12px 0 4px;border:2px dashed var(--ma);border-radius:16px;padding:8px;background:var(--bg)}
+.scr .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.scr .hd b{color:var(--ma);font-size:15px;margin-right:auto}
+.scr canvas{display:block;width:100%;height:auto;touch-action:none;border-radius:10px;background:var(--card);cursor:crosshair}
+.scr.min canvas,.scr.min .tool{display:none}
+</style>
+<script>
+(()=>{
+const _q=quiz;quiz=function(keep){if(!keep&&S)S.scr=null;_q(keep);const q=S.qs[S.i];if(!q||q.sub!=='ma')return;
+ const qp=document.getElementById('qp');if(!qp)return;
+ if(keep&&S.scr){qp.after(S.scr.box);S.scr.draw();return}
+ const box=document.createElement('div');box.className='scr';
+ box.innerHTML='<div class="hd"><b>✏️ 計算區（不計分）</b><button class="tool" data-a="undo">↶ 上一筆</button><button class="tool" data-a="clr">🧽 清空</button><button class="tool" data-a="min">收起</button></div><canvas></canvas>';
+ qp.after(box);
+ const c=box.querySelector('canvas'),W=Math.min(700,box.clientWidth-16||640),H=Math.round(W*0.55),dpr=Math.min(3,devicePixelRatio||1);
+ c.width=W*dpr;c.height=H*dpr;c.style.aspectRatio=W+'/'+H;const ctx=c.getContext('2d');ctx.scale(dpr,dpr);
+ const st=[];let cur=null;
+ const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#888';
+ function draw(){ctx.clearRect(0,0,W,H);ctx.strokeStyle=col('--line');ctx.lineWidth=1;ctx.beginPath();for(let x=30;x<W;x+=30){ctx.moveTo(x,0);ctx.lineTo(x,H)}for(let y=30;y<H;y+=30){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke();
+  ctx.strokeStyle=col('--zh');ctx.fillStyle=col('--zh');ctx.lineWidth=4;ctx.lineCap='round';ctx.lineJoin='round';
+  st.forEach(s=>{if(s.length===1){ctx.beginPath();ctx.arc(s[0][0],s[0][1],2,0,7);ctx.fill();return}ctx.beginPath();ctx.moveTo(...s[0]);s.forEach(p=>ctx.lineTo(...p));ctx.stroke()})}
+ const pos=e=>{const r=c.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+ c.addEventListener('pointerdown',e=>{e.preventDefault();try{c.setPointerCapture(e.pointerId)}catch(_){}cur=[pos(e)];st.push(cur);draw()});
+ c.addEventListener('pointermove',e=>{if(!cur)return;e.preventDefault();cur.push(pos(e));draw()});
+ ['pointerup','pointercancel','pointerleave'].forEach(t=>c.addEventListener(t,()=>{cur=null}));
+ box.querySelector('.hd').onclick=e=>{const a=e.target.dataset&&e.target.dataset.a;if(a==='undo'){st.pop();draw()}else if(a==='clr'){st.length=0;draw()}else if(a==='min'){box.classList.toggle('min');e.target.textContent=box.classList.contains('min')?'展開':'收起'}};
+ S.scr={box,draw};draw();
+};
+const _s=start;start=function(id){_s(id)};
+})();
+</script>
+
+<style>
 .prog{overflow:visible;position:relative}
 .prog span{position:relative;min-width:6px}
 .prog span::after{content:'🐣';position:absolute;right:-14px;top:-12px;font-size:22px;transition:right .3s}
