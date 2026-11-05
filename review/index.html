@@ -634,11 +634,13 @@ home();
 .scr .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .scr .hd b{color:var(--ma);font-size:15px;margin-right:auto}
 .scr canvas{display:block;width:100%;height:auto;touch-action:none;border-radius:10px;background:var(--card);cursor:crosshair}
-.scr.min canvas,.scr.min .tool{display:none}
+.scr.min canvas,.scr.min .tool[data-a=undo],.scr.min .tool[data-a=clr]{display:none}
+.scr.min .hd{margin:0}
 </style>
 <script>
 (()=>{
 const _q=quiz;quiz=function(keep){if(!keep&&S)S.scr=null;_q(keep);const q=S.qs[S.i];if(!q||q.sub!=='ma')return;
+ const CALC=/class="vt"|[＋－×]|一共|共有|共幾|還剩|貴幾|多少元|算式|估算|= ？|＝/;if(!(q.read||CALC.test(q.prompt)))return;
  const qp=document.getElementById('qp');if(!qp)return;
  if(keep&&S.scr){qp.after(S.scr.box);S.scr.draw();return}
  const box=document.createElement('div');box.className='scr';
