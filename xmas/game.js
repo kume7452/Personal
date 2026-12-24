@@ -146,6 +146,7 @@ function photo(withSanta) { mode = 'photo'; hud(0); if (me.sled) rideOff(); me.s
 function pose(i) { me.d.keep = 1; me.d.emote = null; if (EMO[i]) me.d.play(EMO[i][1]); if (ph.s) { santa.d.keep = 1; santa.d.play(EMO[i] ? EMO[i][1] : 'wave'); } }
 function photoEnd() { me.d.keep = santa.d.keep = 0; me.d.emote = santa.d.emote = null; show('photo', 0); show('shot', 0); show('hint', 0); if (ph.s) { me.p.set(1.2, 0, -18.4); yaw = 0; } mode = 'world'; hud(1); }
 const booth = () => { const b = mode === 'title' ? 'title' : 'world'; if (mode === 'photo') photoEnd(); mode = 'booth'; hud(0); show('title', 0); Snd.start(); window.__stampPhoto = () => stamp('photo'); Booth.open(() => { mode = b; if (b === 'title') show('title'); else hud(1); }); };
+$('find').onclick = () => { if (mode !== 'world') return; if (me.sled) rideOff(); me.sit = null; me.v.set(0, 0, 0); me.p.set(.4, 0, -18.1); me.ry = PI; yaw = 0; pitch = .22; dist = 5.4; Snd.fx('coin'); santa.d.play('wave'); santa.tag.say('呵呵呵，我在這裡！', 5); };
 $('btt').onclick = $('bpp').onclick = booth;
 $('px').onclick = $('sx').onclick = photoEnd; $('sr').onclick = () => { show('shot', 0); show('photo'); show('hint'); ph.busy = 0; }; $('bCam').onclick = () => photo(santa.p.distanceTo(me.p) < 5);
 const count = async n => { show('big'); for (; n; n--) { $('big').textContent = n; Snd.fx('pop'); await new Promise(r => setTimeout(r, 750)); } show('big', 0); };
