@@ -85,5 +85,12 @@ input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px
 <section id="shot" hidden><img id="si" alt="你的聖誕村合照"><p id="sp"></p><div><button class="b g" id="sv" hidden>儲存照片</button><button class="b" id="sr">再拍一張</button><button class="b" id="sx">回到村莊</button></div></section>
 <div id="toast" role="status"></div><div id="flash"></div>
 <script src="three.min.js"></script>
-<script src="core.js"></script><script src="avatar.js"></script><script src="world.js"></script><script src="thumbs.js"></script><script src="audio.js"></script><script src="mqtt.min.js"></script><script src="net.js"></script><script src="game.js"></script>
+<script src="core.js"></script><script src="avatar.js"></script><script src="world.js"></script><script src="thumbs.js"></script><script src="audio.js"></script><script src="mqtt.min.js"></script><script src="net.js"></script><script>
+{ // 啟動檢查：不支援 3D 或載入出錯時，直接告訴玩家
+  const say = t => { document.getElementById('tp').textContent = t; document.getElementById('go').hidden = true; };
+  const c = document.createElement('canvas'); let gl = null; try { gl = c.getContext('webgl2') || c.getContext('webgl'); } catch (e) { }
+  if (!gl) { say('這個瀏覽器沒有開啟 3D 功能，請改用 Chrome 或 Safari 開啟'); VillageNet.open().then(r => r && setInterval(() => { document.getElementById('toast').textContent = '多人連線：' + (r.connected() ? '正常' : '連線中'); document.getElementById('toast').className = 'on'; }, 1000)); }
+  else { gl.getExtension('WEBGL_lose_context')?.loseContext(); addEventListener('error', e => { if (e.message && document.getElementById('go').disabled) say('載入失敗：' + e.message); }); }
+}
+</script><script src="game.js"></script>
 </body></html>
