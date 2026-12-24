@@ -1,11 +1,11 @@
 /* 真人合照機：手機相機＋3D 聖誕老人＋跟著臉動的頭飾。影像只在本機處理，不上傳 */
 const Booth = {
-  W: 1080, H: 1440, FM: 'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/', on: false, faces: [], hat: 1, frame: 1, pose: 0, side: 0, face_: 'user',
+  W: 1080, H: 1440, FM: 'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/', on: false, faces: [], hat: 1, frame: 1, pose: 0, side: 0, face_: 'user', q: 2 / 3, timer: 0, slow: 0,
   HATS: [['不戴', -1], ['聖誕帽', 0], ['鹿角紅鼻', 2], ['精靈帽', 3], ['星星髮箍', 5], ['毛線帽', 1], ['禮帽', 6], ['金色帽', 8]],
   FRAMES: ['無', '松枝彩燈', '拍立得', '聖誕郵票', '極光夜', '糖果條紋'], POSES: [['揮手', 'wave'], ['愛心', 'heart'], ['抱抱', 'hug'], ['托臉', 'cheek'], ['拍手', 'clap'], ['跳舞', 'dance'], ['站好', '']],
   init() {
-    if (this.r) return; const { W, H } = this; this.cv = $('bc'); this.cv.width = W; this.cv.height = H; this.x = this.cv.getContext('2d');
-    this.r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); this.r.setPixelRatio(1); this.r.setSize(W, H, false); this.r.toneMapping = T.ACESFilmicToneMapping; this.r.toneMappingExposure = 1.12;
+    if (this.r) return; const { W, H } = this; this.cv = $('bc'); this.cv.width = W * this.q; this.cv.height = H * this.q; this.x = this.cv.getContext('2d');
+    this.r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); this.r.setPixelRatio(1); this.r.setSize(W * this.q, H * this.q, false); this.r.toneMapping = T.ACESFilmicToneMapping; this.r.toneMappingExposure = 1.12;
     this.sc = new T.Scene(); this.sc.add(new T.HemisphereLight('#ffffff', '#b8a4b0', 2)); const d = new T.DirectionalLight('#fff0dc', 2.1); d.position.set(-1, 1.4, 2); this.sc.add(d);
     this.cam = new T.OrthographicCamera(0, W, H, 0, -4000, 4000); this.santa = new Doll(window.__g.santa.d.look, 512); this.santa.keep = 1; this.sc.add(this.santa.g); this.at = { x: W * .27, k: 610 }; this.adj = { x: 0, y: 0, s: 1 };
     this.small = document.createElement('canvas'); this.small.width = 360; this.small.height = 480; this.sx = this.small.getContext('2d', { willReadFrequently: false }); this.fl = Array.from({ length: 46 }, () => [Math.random() * W, Math.random() * H, 2 + Math.random() * 7, 60 + Math.random() * 130]);
@@ -24,7 +24,7 @@ const Booth = {
   async start() {
     this.stop(); const token = this.tok = {}; try {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw { name: 'None' };
-      const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: this.face_, width: { ideal: 1920 }, height: { ideal: 1440 } }, audio: false }); if (!this.on || this.tok !== token) { s.getTracks().forEach(t => t.stop()); return; }
+      const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: this.face_, width: { ideal: 1600 }, height: { ideal: 1200 } }, audio: false }); if (!this.on || this.tok !== token) { s.getTracks().forEach(t => t.stop()); return; }
       this.stream = s; const v = $('bv'); v.srcObject = s; await v.play(); this.src = v; this.mir = this.face_ === 'user'; this.tip('');
     } catch (e) { if (!this.on) return; const inLine = /Line\//i.test(navigator.userAgent); this.tip(e.name === 'NotAllowedError' ? '相機沒有開放權限。請在網址列左邊的設定裡允許相機，或改用相簿照片' : e.name === 'NotFoundError' ? '找不到相機，可以改用相簿照片' : e.name === 'NotReadableError' ? '相機正被其他 App 使用，關掉後再試一次' : inLine ? 'LINE 裡面開不了相機，請用 Chrome 或 Safari 開啟網址' : '相機打不開，可以改用相簿照片'); }
   },
@@ -44,17 +44,17 @@ const Booth = {
   },
   crop(x, w, h) { const v = this.src, vw = v.videoWidth || v.naturalWidth || v.width, vh = v.videoHeight || v.naturalHeight || v.height, k = Math.max(w / vw, h / vh), dw = vw * k, dh = vh * k; x.save(); if (this.mir) { x.translate(w, 0); x.scale(-1, 1); } x.drawImage(v, (w - dw) / 2, (h - dh) / 2, dw, dh); x.restore(); },
   loop(t) {
-    if (!this.on) return; requestAnimationFrame(t => this.loop(t)); const dt = clamp((t - this.last) / 1000, .001, .06); this.last = t; if (!$('bres').hidden) return; this.draw(dt);
-    if (this.src && this.fm && !this.busy) { this.busy = 1; this.crop(this.sx, 360, 480); this.fm.send({ image: this.small }).catch(() => { this.fmFail = (this.fmFail || 0) + 1; if (this.fmFail > 5) this.fm = null; }).finally(() => this.busy = 0); }
+    if (!this.on) return; requestAnimationFrame(t => this.loop(t)); const dt = clamp((t - this.last) / 1000, .001, .06); this.last = t; if (!$('bres').hidden) return; this.draw(dt); this.slow = lerp(this.slow, dt, .05); if (this.slow > .045 && this.q > .5 && this.t > 3) { this.q = .5; this.cv.width = this.W / 2; this.cv.height = this.H / 2; this.r.setSize(this.W / 2, this.H / 2, false); this.slow = 0; }
+    if (this.src && this.fm && !this.busy && t - (this.ft || 0) > (this.q > .5 ? 60 : 100)) { this.ft = t; this.busy = 1; this.crop(this.sx, 360, 480); this.fm.send({ image: this.small }).catch(() => { this.fmFail = (this.fmFail || 0) + 1; if (this.fmFail > 5) this.fm = null; }).finally(() => this.busy = 0); }
     const st = !this.src ? '' : !this.fm ? this.fmFail ? '頭飾追蹤載入失敗，聖誕老人還是可以合照' : '頭飾載入中，第一次約需幾秒…' : !this.faces.length ? '把臉放進畫面，頭飾就會戴上' : ''; if (st !== this.st) $('bst').textContent = this.st = st;
   },
-  draw(dt) {
-    const { W, H, x } = this; this.t += dt; x.fillStyle = '#24306b'; x.fillRect(0, 0, W, H); if (this.src) this.crop(x, W, H);
+  draw(dt, x = this.x, q0 = this.q) {
+    const { W, H } = this; this.t += dt; x.setTransform(q0, 0, 0, q0, 0, 0); x.fillStyle = '#24306b'; x.fillRect(0, 0, W, H); if (this.src) this.crop(x, W, H);
     // 聖誕老人站到空位較大的一邊，大小配合臉
     const F = this.faces; let k = 600, tx = this.side ? W * .74 : W * .27; if (F.length) { const L = F[0], R = F[F.length - 1], big = F.reduce((a, b) => a.w > b.w ? a : b); k = clamp(Math.min((big.mid.y) / .86, big.w * 1.75), 430, 700); const hw = k * .43, gl = L.mid.x - L.w * .5, gr = W - R.mid.x - R.w * .5; if (!this.lock && Math.abs(gl - gr) > W * .12) this.side = gr > gl ? 1 : 0; tx = this.side ? Math.max(W - hw * .92, Math.min(W * .76, R.mid.x + R.w * .5 + hw)) : Math.min(hw * .92, Math.max(W * .24, L.mid.x - L.w * .5 - hw)); if (this.side) tx = Math.min(W - hw * .72, tx); else tx = Math.max(hw * .72, tx); }
     const q = 1 - Math.pow(.02, dt); this.at.x += (tx - this.at.x) * q; this.at.k += (k - this.at.k) * q; const S = this.santa, K = this.at.k * this.adj.s; if (this.POSES[this.pose][1] === 'dance' && S.et > 4.8) S.et = 0; S.update(dt); S.g.scale.setScalar(K); S.g.position.set(this.at.x + this.adj.x, -.3 * K - this.adj.y, -1500); S.g.rotation.y = this.side ? -.2 : .2;
     while (this.pool.length < F.length) { const h = this.makeHat(this.hat); this.pool.push(h); this.sc.add(h); } this.pool.forEach((h, i) => { if (h.userData.k !== this.hat) { dispose(h); h = this.pool[i] = this.makeHat(this.hat); this.sc.add(h); } const f = F[i]; h.visible = !!f; if (!f) return; h.position.copy(f.c); h.position.z = 400; h.quaternion.copy(f.q); h.scale.setScalar(f.s); const n = h.userData.nose; if (n) { h.updateMatrixWorld(); const p = f.n.clone(); p.z = 400 + f.s * 1.35; n.position.copy(h.worldToLocal(p)); } });
-    this.r.render(this.sc, this.cam); x.drawImage(this.r.domElement, 0, 0);
+    this.r.render(this.sc, this.cam); x.drawImage(this.r.domElement, 0, 0, W, H);
     x.fillStyle = 'rgba(255,255,255,.85)'; this.fl.forEach((f, i) => { f[1] += f[3] * dt; f[0] += Math.sin(this.t + i) * 20 * dt; if (f[1] > H + 10) { f[1] = -10; f[0] = Math.random() * W; } x.beginPath(); x.arc(f[0], f[1], f[2], 0, 7); x.fill(); });
     if (this.ovK !== this.frame) { this.ovK = this.frame; const o = this.ov.getContext('2d'); o.clearRect(0, 0, W, H); this.art(o, this.frame); } x.drawImage(this.ov, 0, 0);
   },
@@ -83,10 +83,17 @@ const Booth = {
     c.onpointermove = e => { const o = p.get(e.pointerId); if (!o) return; const k = this.W / c.getBoundingClientRect().width; if (p.size === 1) { this.adj.x += (e.clientX - o[0]) * k; this.adj.y += (e.clientY - o[1]) * k; this.lock = 1; } o[0] = e.clientX; o[1] = e.clientY; if (p.size === 2) { const [a, b] = [...p.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (d0) this.adj.s = clamp(this.adj.s * d / d0, .5, 2); d0 = d; } };
     $('bx1').onclick = () => this.close(); $('bfl').onclick = () => { this.face_ = this.face_ === 'user' ? 'environment' : 'user'; this.faces = []; this.lock = 0; this.start(); };
     $('bf').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; const im = new Image(); im.onload = () => { this.stop(); this.tok = {}; this.src = im; this.mir = false; this.faces = []; this.lock = 0; this.tip(''); }; im.onerror = () => this.tip('這張照片打不開，換一張試試'); im.src = URL.createObjectURL(f); }; $('bal').onclick = () => $('bf').click();
-    $('bsh').onclick = async () => { if (this.shooting || !this.src) return; this.shooting = 1; const b = $('big'); b.hidden = false; for (let n = 3; n && this.on; n--) { b.textContent = n; Snd.fx('pop'); await new Promise(r => setTimeout(r, 800)); } b.hidden = true; this.shooting = 0; if (!this.on) return; Snd.fx('snap'); this.cv.toBlob(q => { if (!q || !this.on) return; this.blob = q; const i = $('bi'); if (i.src) URL.revokeObjectURL(i.src); i.src = URL.createObjectURL(q); const f = this.file(); $('bsr').hidden = !(navigator.canShare && navigator.canShare({ files: [f] })); $('bres').hidden = false; $('flash').style.transition = 'none'; $('flash').style.opacity = 1; requestAnimationFrame(() => { $('flash').style.transition = ''; $('flash').style.opacity = 0; }); if (window.__stampPhoto) window.__stampPhoto(); }, 'image/jpeg', .93); };
+    $('btm').onclick = () => { this.timer = this.timer ? 0 : 3; $('btm').textContent = this.timer ? '3秒' : '立即'; $('btm').classList.toggle('on', !!this.timer); };
+    $('bsh').onclick = async () => {
+      if (this.shooting || !this.src) return; this.shooting = 1; const b = $('big'); if (this.timer) { b.hidden = false; for (let n = this.timer; n && this.on; n--) { b.textContent = n; Snd.fx('pop'); await new Promise(r => setTimeout(r, 1000)); } b.hidden = true; } if (!this.on) { this.shooting = 0; return; }
+      // 先閃光、先顯示結果，存檔用的圖片在背景轉
+      Snd.fx('snap'); const fl = $('flash'); fl.style.transition = 'none'; fl.style.opacity = 1; const { W, H } = this, c = $('bshot'); c.width = W; c.height = H; this.r.setSize(W, H, false); this.draw(.001, c.getContext('2d'), 1); this.r.setSize(W * this.q, H * this.q, false);
+      c.hidden = false; $('bi').hidden = true; this.blob = null; $('bsv').disabled = $('bsr').disabled = true; $('bres').hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => { fl.style.transition = ''; fl.style.opacity = 0; }));
+      c.toBlob(q => { this.shooting = 0; if (!q || !this.on) return; this.blob = q; const i = $('bi'); if (i.src) URL.revokeObjectURL(i.src); i.onload = () => { i.hidden = false; c.hidden = true; }; i.src = URL.createObjectURL(q); const f = this.file(); $('bsr').hidden = !(navigator.canShare && navigator.canShare({ files: [f] })); $('bsv').disabled = $('bsr').disabled = false; this.done = 1; }, 'image/jpeg', .92);
+    };
     $('bag').onclick = () => { $('bres').hidden = true; }; $('bsv').onclick = () => { const a = document.createElement('a'); a.href = $('bi').src; a.download = this.file().name; document.body.append(a); a.click(); a.remove(); }; $('bsr').onclick = () => navigator.share({ files: [this.file()] }).catch(() => { }); document.addEventListener('visibilitychange', () => { if (!this.on || !this.stream) return; if (!document.hidden) this.start(); });
   },
   file() { return new File([this.blob], '跟聖誕老人合照.jpg', { type: 'image/jpeg' }); },
-  close() { this.on = false; this.tok = null; this.stop(); this.src = null; this.faces = []; $('bv').srcObject = null; $('booth').hidden = true; if (this.from) this.from(); }
+  close() { this.on = false; this.tok = null; this.stop(); this.src = null; this.faces = []; $('bv').srcObject = null; $('booth').hidden = true; if (this.from) this.from(); if (this.done && window.__stampPhoto) window.__stampPhoto(); this.done = 0; }
 };
 const el_ = (t, s, c) => { const e = document.createElement(t); e.textContent = s; if (c) e.className = c; return e; };
