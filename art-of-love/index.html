@@ -161,6 +161,8 @@ $('prev').onclick=()=>show(k-1);$('next').onclick=()=>show(k+1);
 const T=[...document.querySelectorAll('.slide h1,.slide h2,.slide h3,.slide p,.slide b,.slide span,.slide dt,.slide dd,.slide td')].filter(e=>!e.querySelector('b,span')),O=T.map(e=>e.innerHTML);
 
 addEventListener('keydown',e=>{if(e.target.isContentEditable)return;if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&e.target.tagName!=='BUTTON'))show(k+1);if(['ArrowLeft','PageUp'].includes(e.key))show(k-1)});
+/* 點右半邊下一頁，左半邊上一頁 */
+addEventListener('click',e=>{if(ed||e.target.closest('.deck-controls,a,button')||String(getSelection()))return;show(k+(e.clientX<innerWidth/2?-1:1))});
 addEventListener('touchstart',e=>x0=ed?null:e.touches[0].clientX,{passive:true});
 addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)show(k+(d<0?1:-1))});
 addEventListener('wheel',e=>{const t=Date.now();if(ed||t-lock<700||Math.abs(e.deltaY)<20)return;lock=t;show(k+(e.deltaY>0?1:-1))},{passive:true});
