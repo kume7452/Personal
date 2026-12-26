@@ -84,6 +84,7 @@ button{width:48px;height:44px;border:0;background:none;color:inherit;font-size:2
 @media(orientation:landscape){.deck-controls{bottom:6px;opacity:.2}.deck-controls:hover,.deck-controls:focus-within{opacity:1}}
 #edit{width:auto;padding:0 12px;font:700 16px "Noto Sans TC",sans-serif}#edit[aria-pressed=true]{background:var(--blue);color:var(--ink);border-radius:22px}
 [contenteditable=true]{outline:3px dashed currentColor;outline-offset:6px}
+.slide{-webkit-user-select:none;user-select:none;cursor:pointer}[contenteditable=true]{-webkit-user-select:text;user-select:text;cursor:text}
 </style></head><body>
 <div class="deck-viewport"><main class="deck-stage" id="stage">
 <!-- 封面 -->
@@ -162,7 +163,7 @@ const T=[...document.querySelectorAll('.slide h1,.slide h2,.slide h3,.slide p,.s
 
 addEventListener('keydown',e=>{if(e.target.isContentEditable)return;if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&e.target.tagName!=='BUTTON'))show(k+1);if(['ArrowLeft','PageUp'].includes(e.key))show(k-1)});
 /* 點右半邊下一頁，左半邊上一頁 */
-addEventListener('click',e=>{if(ed||e.target.closest('.deck-controls,a,button')||String(getSelection()))return;show(k+(e.clientX<innerWidth/2?-1:1))});
+addEventListener('click',e=>{if(ed||e.target.closest('.deck-controls,a,button'))return;show(k+(e.clientX<innerWidth/2?-1:1))});
 addEventListener('touchstart',e=>x0=ed?null:e.touches[0].clientX,{passive:true});
 addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)show(k+(d<0?1:-1))});
 addEventListener('wheel',e=>{const t=Date.now();if(ed||t-lock<700||Math.abs(e.deltaY)<20)return;lock=t;show(k+(e.deltaY>0?1:-1))},{passive:true});
