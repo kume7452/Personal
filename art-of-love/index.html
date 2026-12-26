@@ -149,7 +149,7 @@ button{width:48px;height:44px;border:0;background:none;color:inherit;font-size:2
 <tr><td>廠商展區</td><td>愛情典藏</td><td>攤位牌做成作品說明牌</td></tr><tr><td>主題拍照區</td><td>名畫入鏡</td><td>就在喜餅展示區裡</td></tr><tr><td>抽獎區</td><td>幸福收藏所</td><td>設在下訂處，每場玩不同遊戲</td></tr><tr><td>抽獎兌獎卡</td><td>藝術收藏卡</td><td>卡面換成當場名畫</td></tr><tr><td>服務台</td><td>美術館服務中心</td><td>兌換、諮詢都在這裡</td></tr></table>
 <p class="r" style="left:120px;top:930px;font-size:50px;font-weight:700;color:#9D380E;--d:.3s">指標牌兩個名稱都要寫，新人才找得到。</p></section>
 </main></div>
-<nav class="deck-controls" aria-label="換頁"><button id="prev" aria-label="上一頁">←</button><span id="n"></span><button id="next" aria-label="下一頁">→</button><button id="edit" aria-pressed="false">改字</button></nav>
+<nav class="deck-controls" aria-label="換頁"><button id="prev" aria-label="上一頁">←</button><span id="n"></span><button id="next" aria-label="下一頁">→</button></nav>
 <script>
 {/* === 換頁、縮放 === */
 const S=[...document.querySelectorAll('.slide')],$=i=>document.getElementById(i);let k=0,x0=null,lock=0,ed=false;
@@ -158,13 +158,9 @@ document.documentElement.style.setProperty('--stage-bg',S[k].dataset.bg);$('n').
 const fit=()=>{const f=Math.min(innerWidth/1920,innerHeight/1080);$('stage').style.transform=`translate(${(innerWidth-1920*f)/2}px,${(innerHeight-1080*f)/2}px) scale(${f})`};
 addEventListener('resize',fit);fit();
 $('prev').onclick=()=>show(k-1);$('next').onclick=()=>show(k+1);
-/* === 改字：按 E 或「改字」，存在這台裝置的瀏覽器 === */
 const T=[...document.querySelectorAll('.slide h1,.slide h2,.slide h3,.slide p,.slide b,.slide span,.slide dt,.slide dd,.slide td')].filter(e=>!e.querySelector('b,span')),O=T.map(e=>e.innerHTML);
-let sv={};try{sv=JSON.parse(localStorage.getItem('art-of-love')||'{}')}catch{}
-T.forEach((e,i)=>{if(typeof sv[O[i]]==='string')e.innerText=sv[O[i]];e.addEventListener('input',()=>{sv[O[i]]=e.innerText;try{localStorage.setItem('art-of-love',JSON.stringify(sv))}catch{}})});
-const edit=()=>{ed=!ed;T.forEach(e=>ed?e.setAttribute('contenteditable','true'):e.removeAttribute('contenteditable'));$('edit').setAttribute('aria-pressed',ed);$('edit').textContent=ed?'完成':'改字'};
-$('edit').onclick=edit;
-addEventListener('keydown',e=>{if(e.target.isContentEditable)return;if(e.key==='e'||e.key==='E')return edit();if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&e.target.tagName!=='BUTTON'))show(k+1);if(['ArrowLeft','PageUp'].includes(e.key))show(k-1)});
+
+addEventListener('keydown',e=>{if(e.target.isContentEditable)return;if(['ArrowRight','PageDown'].includes(e.key)||(e.key===' '&&e.target.tagName!=='BUTTON'))show(k+1);if(['ArrowLeft','PageUp'].includes(e.key))show(k-1)});
 addEventListener('touchstart',e=>x0=ed?null:e.touches[0].clientX,{passive:true});
 addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>40)show(k+(d<0?1:-1))});
 addEventListener('wheel',e=>{const t=Date.now();if(ed||t-lock<700||Math.abs(e.deltaY)<20)return;lock=t;show(k+(e.deltaY>0?1:-1))},{passive:true});
