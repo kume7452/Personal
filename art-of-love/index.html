@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>愛情名畫館 2027 好婚市集</title>
-<script>/* 開啟時檢查新版；改版時 V 和 version.txt 要一起加 1 */const V='6';fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():V).then(t=>{t=t.trim();if(/^\d+$/.test(t)&&t!==V&&!location.search.includes('v='+t))location.replace('?v='+t)}).catch(()=>{})</script>
+<script>/* 開啟時檢查新版；改版時 V 和 version.txt 要一起加 1 */const V='7';fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():V).then(t=>{t=t.trim();if(/^\d+$/.test(t)&&t!==V&&!location.search.includes('v='+t))location.replace('?v='+t)}).catch(()=>{})</script>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap">
 <style>
@@ -86,6 +86,7 @@ button{width:48px;height:44px;border:0;background:none;color:inherit;font-size:2
 #edit{width:auto;padding:0 12px;font:700 16px "Noto Sans TC",sans-serif}#edit[aria-pressed=true]{background:var(--blue);color:var(--ink);border-radius:22px}
 [contenteditable=true]{outline:3px dashed currentColor;outline-offset:6px}
 .slide{-webkit-user-select:none;user-select:none;cursor:pointer}[contenteditable=true]{-webkit-user-select:text;user-select:text;cursor:text}
+.kv>.m,.kv>h2,.kv>.p{translate:0 110px}
 </style></head><body>
 <div class="deck-viewport"><main class="deck-stage" id="stage">
 <!-- 封面 -->
@@ -109,10 +110,10 @@ button{width:48px;height:44px;border:0;background:none;color:inherit;font-size:2
 <li class="r" style="--d:.5s"><b>AI 圖是示意</b><span>正式輸出前，請設計師重畫再用</span></li></ul></section>
 <!-- 兩層視覺 -->
 <section class="slide" data-bg="#ffffff" style="--bg:#fff;--fg:#2A1007"><h2 class="r">兩層視覺</h2>
-<div class="half r" style="left:0;background:#9D380E;color:#fff;--d:.2s"><b>常設展</b><p>廠商背板<br>原創婚禮插畫的畫框收藏牆<br>全年固定，做一次用五場<br>每家廠商都是館內主角</p></div>
-<div class="half r" style="left:960px;padding-left:90px;background:#6BA1C7;--d:.35s"><b>限定特展</b><p>五場世界名畫<br>海報、入口<br>喜餅區、下訂抽獎<br>每場換畫也換色<br>讓人想再來一次</p></div></section>
+<div class="half r" style="left:0;background:#9D380E;color:#fff;--d:.2s"><b>常設展</b><p>廠商背板<br>畫框收藏牆<br>全年固定</p></div>
+<div class="half r" style="left:960px;padding-left:90px;background:#6BA1C7;--d:.35s"><b>限定特展</b><p>五場世界名畫<br>海報、入口<br>喜餅區、下訂抽獎<br>每場換畫也換色</p></div></section>
 <!-- 語氣 -->
-<section class="slide" id="tone" data-bg="#2A1007" style="--bg:#2A1007;--fg:#fff"><h2 class="r" style="line-height:1.25">七分古典<br>三分趣味</h2><p class="r" style="left:120px;top:440px;width:760px;font-size:54px;font-weight:700;line-height:1.5;--d:.2s">古典負責質感：<br>金框、絨布、雕像、名畫<br><br>趣味只放一個點：<br>雕像戴墨鏡、名畫戴頭紗</p><p class="r" style="left:120px;top:930px;font-size:48px;font-weight:700;color:#A9CDE6;--d:.3s">右圖只參考語氣，不能照用</p><img src="img/ref2.jpg" alt="戴墨鏡比愛心的雕像拼貼" style="left:920px;width:440px;object-position:50% 50%"><img src="img/ref1.jpg" alt="掛滿金框趣味照片的展間" style="left:1360px;width:560px"></section>
+<section class="slide" id="tone" data-bg="#2A1007" style="--bg:#2A1007;--fg:#fff"><h2 class="r" style="line-height:1.25">七分古典<br>三分趣味</h2><p class="r" style="left:120px;top:440px;width:760px;font-size:54px;font-weight:700;line-height:1.5;--d:.2s">古典：<br>金框、絨布、雕像、名畫<br><br>趣味：<br>雕像戴墨鏡、名畫戴頭紗</p><img src="img/ref2.jpg" alt="戴墨鏡比愛心的雕像拼貼" style="left:920px;width:440px;object-position:50% 50%"><img src="img/ref1.jpg" alt="掛滿金框趣味照片的展間" style="left:1360px;width:560px"></section>
 <!-- 五場一覽 -->
 <section class="slide" id="year" data-bg="#ffffff" style="--bg:#fff;--fg:#2A1007"><h2 class="r">2027 五檔展覽</h2>
 <div class="cols">
@@ -122,41 +123,34 @@ button{width:48px;height:44px;border:0;background:none;color:inherit;font-size:2
 <div class="r" style="--b:#C9CBA3;--f:#2C2E17;--d:.4s"><b>9 月</b><h3>蒙娜麗莎要結婚了</h3><p>達文西<br>《蒙娜麗莎》<br>橄欖綠</p></div>
 <div class="r" style="--b:#141F5C;--f:#fff;--d:.5s"><b>11 月</b><h3>一起點亮星空</h3><p>梵谷<br>《星夜》<br>深藍黃</p></div></div></section>
 <!-- 3 月 -->
-<section class="slide kv" data-bg="#E6C3DF" style="--bg:#E6C3DF;--fg:#4A1D45;--ac:#8A2C7C"><img src="img/monet.jpg" alt="睡蓮主視覺概念稿"><p class="m r">3 月</p><h2 class="r">走進<br>莫內花園</h2><p class="p r" style="--d:.3s">莫內《睡蓮》</p><p class="n r" style="--d:.4s">定稿時改用浮在水面的小朵睡蓮，加上綠色拱橋。現在這朵太像蓮花，容易聯想到佛教。</p></section>
+<section class="slide kv" data-bg="#E6C3DF" style="--bg:#E6C3DF;--fg:#4A1D45;--ac:#8A2C7C"><img src="img/monet.jpg" alt="睡蓮主視覺概念稿"><p class="m r">3 月</p><h2 class="r">走進<br>莫內花園</h2><p class="p r" style="--d:.3s">莫內《睡蓮》</p></section>
 <section class="slide do" data-bg="#E6C3DF" style="--bg:#E6C3DF;--fg:#4A1D45;--ac:#8A2C7C;--op:60% 50%"><h2 class="r">3 月怎麼玩</h2><dl><div class="r" style="--d:0.2s"><dt>喜餅區</dt><dd>高低睡蓮葉圓台，<br>一片葉子放一款喜餅</dd></div><div class="r" style="--d:0.4s"><dt>下訂抽獎</dt><dd>撐陽傘的女人作畫，<br>畫出什麼就中什麼</dd></div><div class="r" style="--d:0.5s"><dt>適合冠名</dt><dd>花藝、婚紗</dd></div></dl><img src="img/r_monet.jpg" alt="橘園美術館的莫內睡蓮"><p class="cap">橘園美術館原作<small>Adrian Scottow, CC BY-SA 2.0</small></p></section>
 <section class="slide" data-bg="#E6C3DF" style="--bg:#E6C3DF;--fg:#4A1D45"><h2 class="r">3 月遊戲：睡蓮寫生</h2><img class="r" src="img/play3.jpg" alt="撐陽傘的女人在睡蓮池邊的畫布上畫出鑽戒" style="left:120px;top:270px;width:1220px;height:687px;object-fit:cover;--d:.2s"><ul style="left:1400px;top:270px;width:480px;font-size:52px;font-weight:700;line-height:1.36"><li class="r" style="--d:.3s;">按「作畫」，<br>她開始動筆</li><li class="r" style="--d:.4s;margin-top:52px">大畫布出現<br>在畫面中間</li><li class="r" style="--d:.5s;margin-top:52px">一筆一筆畫出<br>中獎的品項</li></ul></section>
 <!-- 5 月 -->
-<section class="slide kv" data-bg="#F3E7CF" style="--bg:#F3E7CF;--fg:#12385A;--ac:#C5341F"><img src="img/wave.jpg" alt="海浪主視覺概念稿"><p class="m r">5 月　華山</p><h2 class="r">這輩子<br>同條船</h2><p class="p r" style="--d:.3s">葛飾北齋《神奈川沖浪裏》</p><p class="n r" style="--d:.4s">改以米白和朱紅為主，和 11 月的深藍分開。浪縮小、船放穩，避免像遇難。</p></section>
+<section class="slide kv" data-bg="#F3E7CF" style="--bg:#F3E7CF;--fg:#12385A;--ac:#C5341F"><img src="img/wave.jpg" alt="海浪主視覺概念稿"><p class="m r">5 月　華山</p><h2 class="r">這輩子<br>同條船</h2><p class="p r" style="--d:.3s">葛飾北齋《神奈川沖浪裏》</p></section>
 <section class="slide do" data-bg="#F3E7CF" style="--bg:#F3E7CF;--fg:#12385A;--ac:#C5341F;--op:36% 50%"><h2 class="r">5 月怎麼玩</h2><dl><div class="r" style="--d:0.2s"><dt>喜餅區</dt><dd>三艘小木船當展台，<br>喜餅像上船的貨</dd></div><div class="r" style="--d:0.4s"><dt>下訂抽獎</dt><dd>木船乘浪前進，<br>停在哪個獎品就中哪個</dd></div><div class="r" style="--d:0.5s"><dt>適合冠名</dt><dd>日本客戶、蜜月旅行</dd></div></dl><img src="img/r_wave.jpg" alt="神奈川沖浪裏原作"><p class="cap">北齋原作</p></section>
 <section class="slide" data-bg="#F3E7CF" style="--bg:#F3E7CF;--fg:#12385A"><h2 class="r">5 月遊戲：乘浪靠岸</h2><img class="r" src="img/play5.jpg" alt="紙雕風和服新人乘木船，經過浪上的喜餅、香氛、婚紗、蜜月" style="left:120px;top:270px;width:1220px;height:687px;object-fit:cover;--d:.2s"><ul style="left:1400px;top:270px;width:480px;font-size:52px;font-weight:700;line-height:1.36"><li class="r" style="--d:.3s;">按「出航」前進</li><li class="r" style="--d:.4s;margin-top:52px">按「靠岸」停下</li><li class="r" style="--d:.5s;margin-top:52px">停在哪個獎品，<br>就中哪個</li></ul></section>
 <!-- 7 月 -->
-<section class="slide kv" data-bg="#8E1220" style="--bg:#8E1220;--fg:#fff;--ac:#F0C456"><img src="img/kiss.jpg" alt="吻主視覺概念稿"><p class="m r">7 月　CPC 場</p><h2 class="r">這一吻<br>入畫了</h2><p class="p r" style="--d:.3s">克林姆《吻》</p><p class="n r" style="--d:.4s">CPC 場要喜慶、正式，酒紅配金剛好。拿掉花束和緞帶，用大塊幾何色塊，不用細金線。</p></section>
+<section class="slide kv" data-bg="#8E1220" style="--bg:#8E1220;--fg:#fff;--ac:#F0C456"><img src="img/kiss.jpg" alt="吻主視覺概念稿"><p class="m r">7 月　CPC 場</p><h2 class="r">這一吻<br>入畫了</h2><p class="p r" style="--d:.3s">克林姆《吻》</p></section>
 <section class="slide do" data-bg="#8E1220" style="--bg:#8E1220;--fg:#fff;--ac:#F0C456;--op:51% 50%"><h2 class="r">7 月怎麼玩</h2><dl><div class="r" style="--d:0.2s"><dt>喜餅區</dt><dd>高低花丘，<br>喜餅像從花毯裡長出來</dd></div><div class="r" style="--d:0.4s"><dt>下訂抽獎</dt><dd>兩人各按一邊，<br>按到畫裡的人親下去</dd></div><div class="r" style="--d:0.5s"><dt>適合冠名</dt><dd>婚紗、婚攝、彩妝</dd></div></dl><img src="img/r_klimt.jpg" alt="波爾多光之水庫的克林姆投影展"><p class="cap">法國波爾多投影展<small>Immersivearteditor, CC BY-SA 4.0</small></p></section>
 <section class="slide" data-bg="#8E1220" style="--bg:#8E1220;--fg:#fff"><h2 class="r">7 月遊戲：親下去</h2><img class="r" src="img/play7.jpg" alt="金袍男女嘟嘴靠近，左右各有一個按住鍵" style="left:120px;top:270px;width:1220px;height:687px;object-fit:cover;--d:.2s"><ul style="left:1400px;top:270px;width:480px;font-size:52px;font-weight:700;line-height:1.36"><li class="r" style="--d:.3s;">兩人同時按住，<br>畫中人慢慢靠近</li><li class="r" style="--d:.4s;margin-top:52px">誰先放手，<br>就彈開重來</li><li class="r" style="--d:.5s;margin-top:52px">親到那一刻，<br>金箔炸開掉獎品</li></ul></section>
 <!-- 9 月 -->
-<section class="slide kv" data-bg="#C9CBA3" style="--bg:#C9CBA3;--fg:#2C2E17;--ac:#9D380E"><img src="img/mona.jpg" alt="蒙娜麗莎主視覺概念稿"><p class="m r">9 月</p><h2 class="r">蒙娜麗莎<br>要結婚了</h2><p class="p r" style="--d:.3s">達文西《蒙娜麗莎》</p><p class="n r" style="--d:.4s">五場裡最好笑、最容易被轉傳的一張。現場要布置得像真的美術館，反差才會好玩。</p></section>
+<section class="slide kv" data-bg="#C9CBA3" style="--bg:#C9CBA3;--fg:#2C2E17;--ac:#9D380E"><img src="img/mona.jpg" alt="蒙娜麗莎主視覺概念稿"><p class="m r">9 月</p><h2 class="r">蒙娜麗莎<br>要結婚了</h2><p class="p r" style="--d:.3s">達文西《蒙娜麗莎》</p></section>
 <section class="slide do" data-bg="#C9CBA3" style="--bg:#C9CBA3;--fg:#2C2E17;--ac:#9D380E;--op:22% 50%"><h2 class="r">9 月怎麼玩</h2><dl><div class="r" style="--d:0.2s"><dt>喜餅區</dt><dd>美術館展台，大金框可拍照，<br>每盒喜餅配作品說明牌</dd></div><div class="r" style="--d:0.4s"><dt>下訂抽獎</dt><dd>用羽毛搔癢，<br>逗到蒙娜麗莎大笑</dd></div><div class="r" style="--d:0.5s"><dt>適合冠名</dt><dd>頭紗飾品、新娘祕書</dd></div></dl><img src="img/r_louvre.jpg" alt="羅浮宮遊客圍觀蒙娜麗莎"><p class="cap">羅浮宮排隊人潮<small>Stefan Wloch, CC BY-SA 2.0</small></p></section>
 <section class="slide" data-bg="#C9CBA3" style="--bg:#C9CBA3;--fg:#2C2E17"><h2 class="r">9 月遊戲：逗她大笑</h2><img class="r" src="img/play9.jpg" alt="戴頭紗的蒙娜麗莎被羽毛搔癢，笑到流淚" style="left:120px;top:270px;width:1220px;height:687px;object-fit:cover;--d:.2s"><ul style="left:1400px;top:270px;width:480px;font-size:52px;font-weight:700;line-height:1.36"><li class="r" style="--d:.3s;">她一開始<br>只肯微笑</li><li class="r" style="--d:.4s;margin-top:52px">拿羽毛搔癢，<br>笑意表往上升</li><li class="r" style="--d:.5s;margin-top:52px">大笑拋出捧花，<br>獎品在花裡</li></ul></section>
 <!-- 11 月 -->
-<section class="slide kv" data-bg="#141F5C" style="--bg:#141F5C;--fg:#fff;--ac:#F7D354"><img src="img/star.jpg" alt="星夜主視覺概念稿"><p class="m r">11 月</p><h2 class="r">一起<br>點亮星空</h2><p class="p r" style="--d:.3s">梵谷《星夜》</p><p class="n r" style="--d:.4s">《星夜》的沉浸展很多人看過，所以不做大型投影，重點放在喜餅區的山丘小鎮。</p></section>
+<section class="slide kv" data-bg="#141F5C" style="--bg:#141F5C;--fg:#fff;--ac:#F7D354"><img src="img/star.jpg" alt="星夜主視覺概念稿"><p class="m r">11 月</p><h2 class="r">一起<br>點亮星空</h2><p class="p r" style="--d:.3s">梵谷《星夜》</p></section>
 <section class="slide do" data-bg="#141F5C" style="--bg:#141F5C;--fg:#fff;--ac:#F7D354;--op:42% 50%"><h2 class="r">11 月怎麼玩</h2><dl><div class="r" style="--d:0.2s"><dt>喜餅區</dt><dd>山丘小鎮，<br>每間小屋放一款喜餅</dd></div><div class="r" style="--d:0.4s"><dt>下訂抽獎</dt><dd>依序連起五顆星，<br>獎品就亮起來</dd></div><div class="r" style="--d:0.5s"><dt>適合冠名</dt><dd>婚戒、燈光音響</dd></div></dl><img src="img/r_van.jpg" alt="開羅梵谷沉浸展外牆"><p class="cap">開羅梵谷展外牆</p></section>
 <section class="slide" data-bg="#141F5C" style="--bg:#141F5C;--fg:#fff"><h2 class="r">11 月遊戲：連星星</h2><img class="r" src="img/play11.jpg" alt="星夜裡依序連起五顆星，已連兩顆" style="left:120px;top:270px;width:1220px;height:687px;object-fit:cover;--d:.2s"><ul style="left:1400px;top:270px;width:480px;font-size:52px;font-weight:700;line-height:1.36"><li class="r" style="--d:.3s;">下一顆星<br>會亮起光圈</li><li class="r" style="--d:.4s;margin-top:52px">依序連起<br>五顆星</li><li class="r" style="--d:.5s;margin-top:52px">全部連完，<br>獎品在夜空亮起</li></ul></section>
 <!-- 背板 -->
 <section class="slide" id="wall" data-bg="#ffffff" style="--bg:#fff;--fg:#2A1007"><h2 class="r">常設展：廠商背板</h2>
 <img class="r" src="img/b1.jpg" alt="203 公分背板概念稿" style="left:120px;top:270px;width:397px;height:350px"><p class="sz" style="left:120px;top:628px">203 cm</p>
 <img class="r" src="img/b2.jpg" alt="450 公分背板概念稿" style="left:600px;top:270px;width:924px;height:350px;--d:.2s"><p class="sz" style="left:600px;top:628px">450 cm</p>
-<img class="r" src="img/b3.jpg" alt="700 公分背板概念稿" style="left:120px;top:720px;width:1274px;height:310px;--d:.3s"><p class="sz" style="left:1430px;top:720px;line-height:1.4">700 cm<br><br>圖為<br>AI 概念稿</p></section>
-<section class="slide" data-bg="#EFE3DA" style="--bg:#EFE3DA;--fg:#2A1007"><h2 class="r">背板定稿前要改</h2>
-<ul class="rows" style="--h:178px;--c:560px">
-<li class="r" style="--d:.2s"><b>插畫別撞產業</b><span>拿掉鑽戒和蛋糕，喜餅、婚紗攤才不會怪。<br>改用雕像、情書、緞帶、雲</span></li>
-<li class="r" style="--d:.3s"><b>重點往上放</b><span>下半部會被桌子和商品擋住，<br>Logo 和趣味圖放在上半部</span></li>
-<li class="r" style="--d:.4s"><b>尺寸要能伸縮</b><span>中央大框固定，左右留素色牆面，<br>對應 401–500 和 599–798 cm</span></li>
-<li class="r" style="--d:.5s"><b>避免整排一樣</b><span>同尺寸做左右鏡像兩款，相鄰攤位交錯使用</span></li></ul></section>
+<img class="r" src="img/b3.jpg" alt="700 公分背板概念稿" style="left:120px;top:720px;width:1274px;height:310px;--d:.3s"><p class="sz" style="left:1430px;top:720px;line-height:1.4">700 cm</p></section>
 <!-- 命名 -->
 <section class="slide" data-bg="#ffffff" style="--bg:#fff;--fg:#2A1007"><h2 class="r">現場就是美術館</h2>
 <table class="r" style="--fg:#2A1007"><tr><th style="color:#9D380E">功能</th><th style="color:#9D380E">館內名稱</th><th style="color:#9D380E">怎麼用</th></tr>
-<tr><td>廠商展區</td><td>愛情典藏</td><td>攤位牌做成作品說明牌</td></tr><tr><td>主題拍照區</td><td>名畫入鏡</td><td>就在喜餅展示區裡</td></tr><tr><td>抽獎區</td><td>幸福收藏所</td><td>設在下訂處，每場玩不同遊戲</td></tr><tr><td>抽獎兌獎卡</td><td>藝術收藏卡</td><td>卡面換成當場名畫</td></tr><tr><td>服務台</td><td>美術館服務中心</td><td>兌換、諮詢都在這裡</td></tr></table>
-<p class="r" style="left:120px;top:930px;font-size:50px;font-weight:700;color:#9D380E;--d:.3s">指標牌兩個名稱都要寫，新人才找得到。</p></section>
+<tr><td>廠商展區</td><td>愛情典藏</td><td>攤位牌做成作品說明牌</td></tr><tr><td>主題拍照區</td><td>名畫入鏡</td><td>就在喜餅展示區裡</td></tr><tr><td>抽獎區</td><td>幸福收藏所</td><td>設在下訂處，每場玩不同遊戲</td></tr><tr><td>抽獎兌獎卡</td><td>藝術收藏卡</td><td>卡面換成當場名畫</td></tr><tr><td>服務台</td><td>美術館服務中心</td><td>兌換、諮詢都在這裡</td></tr></table></section>
 </main></div>
 <nav class="deck-controls" aria-label="換頁"><button id="prev" aria-label="上一頁">←</button><span id="n"></span><button id="next" aria-label="下一頁">→</button></nav>
 <script>
