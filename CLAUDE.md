@@ -12,6 +12,7 @@
 | `art-of-love/` | 愛情名畫館 2027 好婚市集提案簡報 | 改 `index.html` 時，檔內的 `V` 和 `version.txt` 要一起加 1，開著的頁面才會自動更新 |
 | `xmas/` | 極光聖誕村（多人互動、拍照亭） | 純靜態，多個 JS 檔 |
 | `review/`、`review3/` | 小一、小三複習樂園 | 單一 HTML |
+| `zhenfan-vote/` | 真煩傳 RPG 的手機投票頁（年度成果發表會） | 單一 HTML；資料走 Firebase 即時資料庫，網址由大螢幕的 QR code 帶入 |
 | `doodle-wall/` | 賓客塗鴉牆 | Cloudflare Worker，不走 Pages；用 `npm run deploy` 部署，密碼放 `.dev.vars`，不進版控 |
 
 ## 快捷指令

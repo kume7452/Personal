@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>真煩傳｜觀眾投票</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{background:#1b0a10;color:#ffe6af;font-family:"PingFang TC","Microsoft JhengHei",sans-serif;display:flex;flex-direction:column;padding:18px;gap:14px}
+h1{font-family:"Songti TC","Noto Serif TC",serif;font-size:30px;margin:6px 0 0;color:#f6cf6a;text-align:center;letter-spacing:.1em}
+#sub{text-align:center;font-size:14px;color:#e9c9a0}
+#card{flex:1;display:flex;flex-direction:column;gap:12px;justify-content:center}
+#q{font-size:20px;text-align:center;color:#fff3dc;min-height:28px}
+button{font:700 19px/1.35 inherit;font-family:inherit;padding:16px 14px;border-radius:10px;border:3px solid #d6a564;background:#3a1f2e;color:#ffe6af;text-align:left;width:100%}
+button.me{background:#ffe19a;color:#30253b;border-color:#fff}
+button:disabled{opacity:.35}
+#msg{text-align:center;font-size:22px;line-height:1.6;color:#fff3dc}
+#foot{text-align:center;font-size:12px;color:#a98f80}
+</style></head><body>
+<h1>真煩傳</h1><div id="sub">Jovie 要說什麼？由大家決定</div>
+<div id="card"><div id="q"></div><div id="opts" style="display:flex;flex-direction:column;gap:12px"></div><div id="msg">連線中……</div></div>
+<div id="foot"></div>
+<script>
+const P=new URLSearchParams(location.search||location.hash.slice(1)),DB=(P.get("db")||"").replace(/\/$/,""),R=P.get("r")||"";
+const $=id=>document.getElementById(id);let uid;try{uid=localStorage.getItem("zf-uid")}catch(e){}if(!uid){uid="u"+Math.random().toString(36).slice(2,10);try{localStorage.setItem("zf-uid",uid)}catch(e){}}
+const base=DB+"/rooms/"+R,put=(p,v)=>fetch(base+p+".json",{method:"PUT",body:JSON.stringify(v)});
+let st=null,mine={},busy=false;
+function show(){const o=$("opts"),m=$("msg"),q=$("q");o.innerHTML="";
+ if(!st){q.textContent="";m.textContent="已加入！請看大螢幕，選項出現時這裡會跳出來。";return}
+ if(st.over){q.textContent="";m.textContent="謝謝大家陪 Jovie 選完這一年。";return}
+ if(!st.open){q.textContent=st.title||"";m.innerHTML=st.res!=null&&st.opts&&st.opts[st.res]?"大家選了：<br><b>"+esc(st.opts[st.res].l)+"</b><br><span style='font-size:15px;color:#e9c9a0'>請看大螢幕</span>":"請看大螢幕";return}
+ q.textContent=st.title||"";m.textContent=mine[st.n]!=null?"已送出，時間內可以改選":"";
+ st.opts.forEach((x,i)=>{const b=document.createElement("button");b.textContent="ABCDE"[i]+"　"+x.l;b.disabled=!!x.u;if(mine[st.n]===i)b.className="me";b.onclick=()=>{mine[st.n]=i;show();put("/votes/q"+st.n+"/"+uid,i).catch(()=>{$("msg").textContent="送出失敗，請再按一次"})};o.appendChild(b)})}
+function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+async function pull(){if(busy)return;busy=true;try{const r=await fetch(base+"/state.json");st=await r.json();show();$("foot").textContent="房間 "+R}catch(e){$("foot").textContent="連線不穩，重試中……"}busy=false}
+if(!DB||!R){$("msg").textContent="連結不完整，請重新掃描大螢幕上的 QR code。"}
+else{put("/players/"+uid,Date.now()).catch(()=>{});pull();
+ try{const es=new EventSource(base+"/state.json");es.addEventListener("put",pull);es.addEventListener("patch",pull)}catch(e){}
+ setInterval(pull,2500);document.addEventListener("visibilitychange",()=>{if(!document.hidden){put("/players/"+uid,Date.now()).catch(()=>{});pull()}})}
+</script></body></html>
